@@ -32,6 +32,8 @@ featured: true
 
 ![サジェストしてくれる便利なやつ](hurikaeri_2023_0/sh.png)
 
+<span id="wuff"></span>
+
 ### Wuff
   
 - コメントをするとリアルタイムにニコニコみたいな感じで画面に流れるやつです。

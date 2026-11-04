@@ -314,25 +314,25 @@ export default function Works({ limit = null, showSearch = true, showTitle = tru
                           </a>
                         ) : summary}
                         {work.tags && work.tags.length > 0 && (
-                        <div className="tags">
-                          {work.tags.map((tag, i) =>
-                            showSearch ? (
-                              <button
-                                type="button"
-                                key={`${id}-${tag}-${i}`}
-                                className="tag tag-button"
-                                onClick={(event) => handleTagFilter(tag, event)}
-                              >
-                                {tag}
-                              </button>
-                            ) : (
-                              <span key={`${id}-${tag}-${i}`} className="tag">
-                                {tag}
-                              </span>
-                            )
-                          )}
-                        </div>
-                      )}
+                          <div className="tags">
+                            {work.tags.map((tag, i) =>
+                              showSearch ? (
+                                <button
+                                  type="button"
+                                  key={`${id}-${tag}-${i}`}
+                                  className="tag tag-button"
+                                  onClick={(event) => handleTagFilter(tag, event)}
+                                >
+                                  {tag}
+                                </button>
+                              ) : (
+                                <span key={`${id}-${tag}-${i}`} className="tag">
+                                  {tag}
+                                </span>
+                              )
+                            )}
+                          </div>
+                        )}
                       </div>
                     </article>
                   );

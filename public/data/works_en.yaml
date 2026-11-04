@@ -99,7 +99,7 @@ JETLS:
     - Compiler
     - Language Server
     - OSS
-  period: 2025-
+  period: 2025
 
 almo:
   category: project
@@ -222,8 +222,10 @@ KoBun:
   category: project
   title: KoBun
   repo: abap34/KoBun
-  short_desc: A small JavaScript runtime
-  desc: A small runtime that supports HTTP servers written in JavaScript, developed as an exercise in systems programming.
+  short_desc: A JavaScript runtime without libuv, in ~1,000 lines of C
+  desc: |
+    KoBun is a toy JavaScript runtime written in C.
+    It provides enough functionality to host an HTTP server.
   tags:
     - JavaScript
     - Language Processing System
@@ -277,8 +279,11 @@ cms.abap34.com:
   category: project
   title: cms.abap34.com
   repo: abap34/cms.abap34.com
-  short_desc: A blog CMS for writing from a phone
-  desc: A CMS that runs almo as WebAssembly in the browser to edit and preview Markdown. It supports writing from a phone, pasting images, and automatically saving drafts.
+  short_desc: A blog CMS
+  desc: |
+    The CMS for this site's blog, with features for creating and editing posts.
+    It runs serverlessly by compiling almo, the Markdown parser used by this blog, to WebAssembly.
+    It also supports saving drafts and images using services such as Vercel Blob.
   tags:
     - Web
     - WebAssembly
@@ -326,20 +331,6 @@ competitions:
     - https://trap.jp/post/2518/
     - https://trap.jp/post/1975/
 
-Struct2JSONSchema.jl:
-  category: project
-  title: Struct2JSONSchema.jl
-  repo: abap34/Struct2JSONSchema.jl
-  short_desc: Generate JSON Schema from Julia structs
-  desc: A library that generates JSON Schema from Julia structs. It is also used in JETLS.jl.
-  lang:
-    - Julia
-  tags:
-    - Julia
-    - JSON Schema
-  relatedlinks:
-    - https://www.abap34.com/posts/hurikaeri_2026_0.html
-
 abap34.com:
   category: project
   title: abap34.com
@@ -381,22 +372,40 @@ Q_Q:
   relatedlinks:
     - https://www.canva.com/design/DAFmIYJAcZ0/q8OUe14zuF-7xBIBPzOaEg/edit
 
+Struct2JSONSchema.jl:
+  category: project
+  title: Struct2JSONSchema.jl
+  repo: abap34/Struct2JSONSchema.jl
+  short_desc: Generate JSON Schema from Julia structs
+  desc: A library that generates JSON Schema from Julia structs.
+  lang:
+    - Julia
+  tags:
+    - Julia
+    - JSON Schema
+  relatedlinks:
+    - https://www.abap34.com/posts/hurikaeri_2026_0.html
+  group: other-software
+  blog_url: /posts/hurikaeri_2026_0.html#struct2jsonschema-jl
+
 disable-workflows:
   category: project
   title: disable-workflows
   repo: abap34/disable-workflows
-  short_desc: A terminal UI for listing and disabling GitHub Actions workflows
-  desc: A terminal tool for listing GitHub Actions workflows and selecting unwanted workflows to disable.
+  short_desc: A tool for listing and disabling GitHub Actions workflows
+  desc: A terminal UI for listing GitHub Actions workflows and selecting unwanted workflows to disable.
   tags:
     - GitHub Actions
     - TUI
   relatedlinks:
     - https://www.abap34.com/posts/hurikaeri_2026_0.html
+  group: other-software
+  blog_url: /posts/hurikaeri_2026_0.html#disable-workflows
 
 Wuff:
   category: project
   title: Wuff
-  short_desc: Real-time comments for presentations and streams
+  short_desc: Live scrolling comments for presentations and streams
   desc: A tool that synchronizes audience comments over WebSocket and displays them over presentations or live streams. It was hosted on Google Cloud Run.
   tags:
     - Web
@@ -404,6 +413,8 @@ Wuff:
   period: 2023
   relatedlinks:
     - https://www.abap34.com/posts/hurikaeri_2023_0.html
+  group: other-software
+  blog_url: /posts/hurikaeri_2023_0.html#wuff
 
 blog:
   category: project
@@ -426,7 +437,7 @@ better-search-highlighter:
   blog_url: /posts/hurikaeri_2026_0.html#better-search-highlighter
   title: better-search-highlighter
   repo: abap34/better-search-highlighter
-  short_desc: A Chrome extension that makes search matches easier to find
+  short_desc: A Chrome extension that makes in-page search matches more prominent
   desc: A Chrome extension that emphasizes search matches to make them easier to locate on text-heavy pages.
   tags:
     - Chrome Extension
@@ -439,7 +450,7 @@ light.abap34.com:
   category: project
   blog_url: /posts/hurikaeri_2026_0.html#light-abap34-com
   title: light.abap34.com
-  short_desc: A status page for the lights at home
+  short_desc: A status page for the light bulbs at home that keep burning out
   desc: A website showing which light bulbs at home still work and which have burned out.
   tags:
     - Web
@@ -454,7 +465,7 @@ server.abap34.com:
   title: server.abap34.com
   img: /works/img/serverabap34com.png
   repo: abap34/server.abap34.com
-  short_desc: A chat server accessed over SSH
+  short_desc: A server that starts a chat session as soon as you connect over SSH
   desc: A chat server written in Go. Users connect over SSH, authenticate with a GitHub account, and chat in real time from the terminal.
   lang:
     - Go
@@ -471,7 +482,7 @@ TerminationAnalyzer.jl:
   blog_url: /posts/hurikaeri_2026_0.html#terminationanalyzer-jl
   title: TerminationAnalyzer.jl
   repo: abap34/TerminationAnalyzer.jl
-  short_desc: Termination analysis implemented in Julia
+  short_desc: Termination analysis for Julia
   desc: A Julia tool for analyzing program termination.
   lang:
     - Julia
@@ -489,7 +500,7 @@ Minia.jl:
   title: Minia.jl
   img: /works/img/minia.png
   repo: abap34/Minia.jl
-  short_desc: A small language that transpiles to Julia
+  short_desc: A small language implementation that transpiles to Julia
   desc: A small language implementation that parses a PEG grammar, converts programs to Julia abstract syntax trees, and executes them.
   lang:
     - Julia
@@ -508,7 +519,7 @@ TinyPEG.jl:
   title: TinyPEG.jl
   img: /works/img/tinypeg.gif
   repo: abap34/TinyPEG.jl
-  short_desc: A PEG parser generator written in Julia
+  short_desc: A PEG parser generator
   desc: A small PEG parser generator developed in Julia to explore parsing expression grammars.
   lang:
     - Julia

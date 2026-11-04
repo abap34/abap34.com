@@ -180,9 +180,9 @@ console.log("listening", server.hostname, server.port);
 
 一年もあると流石に書くのが面倒なため，主要でパブリックなものだけ箇条書きでサッと紹介します．
 
-- [abap34/disable-workflows](https://github.com/abap34/disable-workflows)
+- <span id="disable-workflows"></span>[abap34/disable-workflows](https://github.com/abap34/disable-workflows)
   - GitHub Actions を一覧表示して disable することができる TUI ツール．謎 CompatHelper とかに CI 時間吸われたり通知がウザかったりするのを解消するために作りました．結構便利．
-- [abap34/Struct2JSONSChema.jl](https://github.com/abap34/Struct2JSONSchema.jl)
+- <span id="struct2jsonschema-jl"></span>[abap34/Struct2JSONSChema.jl](https://github.com/abap34/Struct2JSONSchema.jl)
   - Julia の struct を対応する JSONSchema にするやつ．結構便利．JETLS.jl で使われてます．
 - [abap34/abstract-interpretation.lean](https://github.com/abap34/abstract-interpretation.lean)
   - 抽象解釈の理論の形式化

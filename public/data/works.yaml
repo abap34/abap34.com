@@ -225,7 +225,7 @@ KoBun:
   category: project
   title: KoBun
   repo: abap34/KoBun
-  short_desc:  JS Runtime without libuv ~1k lines of C
+  short_desc:  JS Runtime without libuv, in ~1k lines of C
   desc: |
     KoBun は C 製のおもちゃの JavaScript ランタイムです．
     HTTP サーバをホストできる程度の機能を備えています．
@@ -378,6 +378,7 @@ Q_Q:
 
 Struct2JSONSchema.jl:
   category: project
+  blog_url: /posts/hurikaeri_2026_0.html#struct2jsonschema-jl
   title: Struct2JSONSchema.jl
   repo: abap34/Struct2JSONSchema.jl
   short_desc: Julia の構造体から JSON Schema を生成するライブラリ
@@ -394,6 +395,7 @@ Struct2JSONSchema.jl:
 
 disable-workflows:
   category: project
+  blog_url: /posts/hurikaeri_2026_0.html#disable-workflows
   title: disable-workflows
   repo: abap34/disable-workflows
   short_desc: GitHub Actions のワークフローを一覧表示・無効化するツール
@@ -407,6 +409,7 @@ disable-workflows:
 
 Wuff:
   category: project
+  blog_url: /posts/hurikaeri_2023_0.html#wuff
   title: Wuff
   short_desc: 発表・配信中のコメントを画面にリアルタイムで流すツール
   desc: 参加者のコメントを WebSocket で同期し，発表や配信の画面にリアルタイムで流すツールです．Google Cloud Run 上で動作させていました．
@@ -416,6 +419,7 @@ Wuff:
   period: 2023
   relatedlinks:
     - https://www.abap34.com/posts/hurikaeri_2023_0.html
+  group: other-software
 
 blog:
   category: project
