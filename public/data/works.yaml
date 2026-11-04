@@ -1,4 +1,63 @@
+ss_src2026:
+  category: publications
+  title: "ss: A Slide Description Language with Dependence-Scheduled Execution"
+  authors:
+    - Yuchi Yamaguchi
+  venue: "In SPLASH Companion ’26: Companion Proceedings of the 2026 ACM SIGPLAN International Conference on Systems, Programming, Languages, and Applications: Software for Humanity"
+  pages: "39–41"
+  publisher: ACM
+  publication_date: Oct. 2026
+  doi: 10.1145/3837729.3839571
+  abstract_lang: en
+  abstract: |
+    Slides often include components that depend on information from across the presentation, such as tables of contents, page numbers, and figure numbers. In programmable slide descriptions, such computations can be written as queries over objects that satisfy specified conditions. To evaluate such queries correctly, all statements creating or updating objects that may be selected must already have executed. Otherwise, later additions and updates may be missed.
+
+    In this paper, we propose ss, a slide description language that orders statements according to their dependencies. ss conservatively estimates the object sets and properties read or written by each statement, and uses this information to reorder statements. As a result, document-wide computations can appear before their input objects are defined, without requiring users to manage evaluation order.
+
+    To our knowledge, this is the first work to explore dependence-scheduled execution in a slide description language.
+
+    We also implemented a compiler for ss and used it in a preliminary evaluation showing that its execution model can support practical slide authoring.
+  tags:
+    - スライド記述言語
+    - プログラミング言語
+  period: 2026
+  relatedlinks:
+    - label: 研究室の記事
+      url: https://www.psg.c.titech.ac.jp/posts/2026-10-05-SPLASH_SRC2026.html
+    - label: 発表情報
+      url: https://conf.researchr.org/details/splash-issta-2026/splash-issta-2026-student-research-competition/5/ss-A-Slide-Description-Language-with-Dependence-Scheduled-Execution
+    - label: スライド
+      url: https://www.psg.c.titech.ac.jp/files/SPLASH2026SRC_slide.pdf
+    - label: ポスター
+      url: https://www.psg.c.titech.ac.jp/files/SPLASH2026SRC_poster.pdf
+
+jetls_ppl2026:
+  category: publications
+  title: "JETLS.jl: 静的解析とランタイム情報を掛け合わせたJulia言語の高機能Language Serverの実装"
+  authors:
+    - 門脇 宗平
+    - 山口 悠地
+    - 森口 草介
+    - 渡部 卓雄
+  venue: 第28回プログラミングおよびプログラミング言語ワークショップ（PPL 2026）
+  publication_date: 2026年3月9–12日
+  presentation_type: ポスター発表
+  abstract_lang: ja
+  abstract: |
+    JETLS.jl は Julia コンパイラインフラを最大限活用し，既存の Language Server (LS) と比較して高機能かつ高いメンテナンス性を備えることを目指して開発されている LS である．Julia はマクロの存在，総称関数を中心とした記述スタイルなどにみられるような柔軟で動的な特性を備えており，実用的な LS の実装にはさまざまな困難や工夫すべき点が存在する． 本発表ではこのような言語で実用的な LS を実現するための実装上の選択や，残る課題とその対応策の展望などを紹介する．
+  tags:
+    - Julia
+    - Compiler
+    - Language Server
+  period: 2026
+  relatedlinks:
+    - label: 研究室の記事
+      url: https://www.psg.c.titech.ac.jp/posts/2026-03-09-PPL2026.html
+    - label: 発表情報
+      url: https://jssst-ppl.org/workshop/2026/program.html
+
 ss:
+  category: project
   title: ss
   img: /img/ss.png
   repo: abap34/ss
@@ -21,29 +80,8 @@ ss:
     - https://www.abap34.com/posts/ss_lang.html
     - https://dl.acm.org/doi/10.1145/3837729.3839571
 
-lapisla:
-  title: lapisla
-  img: /works/img/lapisla.png
-  repo: lapisla-prover/lapisla-prover
-  short_desc: 定理証明支援系
-  desc: |
-    lapisla は定理証明支援系です。
-    成果を簡単に利用・共有できることをコンセプトに、独自のカーネル・エディタ・レジストリなどを提供しています。
-    プロジェクト全体のリードとカーネル、エディタの実装を担当しています。
-  lang:
-    - TypeScript
-  tags:
-    - 定理証明支援系
-    - 言語処理系
-    - Web
-    - TypeScript
-  period: 2025
-  relatedlinks:
-    - https://trap.jp/post/2478/
-    - https://lapisla.net
-    - https://docs.lapisla.net
-
 JETLS:
+  category: project
   title: JETLS.jl
   img: /works/img/jetls.png
   repo: aviatesk/JETLS.jl
@@ -53,7 +91,7 @@ JETLS:
     最新の Julia コンパイラツールチェインを利用して、高度な解析結果を提供します。
     チームメンバの一人として，さまざまな機能の設計・実装を担当しています。
     Google of Summer of Code 2025 の Student Contributor として参加もしていました．
-    また，内容について PPL 2025 でポスター発表を行いました．
+    また，内容について PPL 2026 でポスター発表を行いました．
   lang:
     - Julia
   tags:
@@ -67,50 +105,8 @@ JETLS:
     - https://summerofcode.withgoogle.com/programs/2025/projects/9PZY6C2m
     - https://julialang.org/blog/2025/07/gsoc-projects-announcement/
 
-
-mu:
-  title: mu
-  img: /works/img/mu.png
-  repo: abap34/mu
-  short_desc: 多重ディスパッチと型解析に基づくパフォーマンス最適化を実装した言語処理系
-  desc: |
-    mu は Julia言語製の言語処理系です。
-    抽象解釈ベースの型解析と、それに基づく多重ディスパッチのパフォーマンス最適化が実装されています。
-  lang:
-    - Julia
-  tags:
-    - Julia
-    - 言語処理系
-    - 型推論
-    - OSS
-  period: 2025
-  relatedlinks:
-    - https://qiita.com/abap34/items/8344a73853ff0efc252f
-
-JITrench.jl:
-  title: JITrench.jl
-  img: /works/img/jitrench.png
-  repo: abap34/JITrench.jl
-  short_desc: 自動微分ライブラリ・深層学習フレームワーク
-  desc: |
-    JITrench.jl は Julia言語製の自動微分ライブラリ・深層学習フレームワークです。
-
-    深層学習フレームワークの動作原理に興味をもち、フルクスラッチで実装しました。
-    Define-by-Run、 Explicitなパラメータ管理など、 現代的な深層学習フレームワークの特徴を持っています。
-
-    また、量子化や計算グラフの最適化など、さまざまなアルゴリズムが実装されています。
-  lang:
-    - Julia
-  tags:
-    - Julia
-    - 機械学習
-    - 深層学習
-    - OSS
-  period: 2021 ~ 2023
-  relatedlinks:
-    - https://www.abap34.com/posts/jitrench.html
-
 almo:
+  category: project
   title: almo
   img: /works/img/almo.png
   repo: abap34/almo
@@ -138,39 +134,75 @@ almo:
     - OSS
   period: 2023 ~
 
-blog:
-  title: "abap34.com/blog"
-  img: /works/img/blog.png
-  repo: abap34/my-site
-  short_desc: "このサイトのブログ"
+lapisla:
+  category: project
+  title: lapisla
+  img: /works/img/lapisla.png
+  repo: lapisla-prover/lapisla-prover
+  short_desc: 定理証明支援系
   desc: |
-    このサイトのブログに、多くの技術記事を投稿しています。
+    lapisla は定理証明支援系です。
+    成果を簡単に利用・共有できることをコンセプトに、独自のカーネル・エディタ・レジストリなどを提供しています。
+    プロジェクト全体のリードとカーネル、エディタの実装を担当しています。
+  lang:
+    - TypeScript
   tags:
-    - コンパイラ
-    - 数学
-    - 機械学習
-
-  period: 2023 ~
+    - 定理証明支援系
+    - 言語処理系
+    - Web
+    - TypeScript
+  period: 2025
   relatedlinks:
-    - https://www.abap34.com/blog
+    - https://trap.jp/post/2478/
+    - https://lapisla.net
+    - https://docs.lapisla.net
 
-competitions:
-  title: "データ分析コンペの開催"
-  img: /works/img/competitions.png
-  short_desc: "データ分析コンペの開催"
+JITrench.jl:
+  category: project
+  title: JITrench.jl
+  img: /works/img/jitrench.png
+  repo: abap34/JITrench.jl
+  short_desc: 自動微分ライブラリ・深層学習フレームワーク
   desc: |
-    大学のサークル内のイベントとして、 5回データ分析コンペの作問と運営を行いました。
-    そのうち 2回は外部の企業と連携して開催したものです。くわしくは関連リンクのブログ記事を参照してください。
+    JITrench.jl は Julia言語製の自動微分ライブラリ・深層学習フレームワークです。
+
+    深層学習フレームワークの動作原理に興味をもち、フルクスラッチで実装しました。
+    Define-by-Run、 Explicitなパラメータ管理など、 現代的な深層学習フレームワークの特徴を持っています。
+
+    また、量子化や計算グラフの最適化など、さまざまなアルゴリズムが実装されています。
+  lang:
+    - Julia
   tags:
-    - データ分析
+    - Julia
     - 機械学習
-    - コンペティション
-  period: 2022 ~
+    - 深層学習
+    - OSS
+  period: 2021 ~ 2023
   relatedlinks:
-    - https://trap.jp/post/2518/
-    - https://trap.jp/post/1975/
+    - https://www.abap34.com/posts/jitrench.html
+
+mu:
+  category: project
+  title: mu
+  img: /works/img/mu.png
+  repo: abap34/mu
+  short_desc: 多重ディスパッチと型解析に基づくパフォーマンス最適化を実装した言語処理系
+  desc: |
+    mu は Julia言語製の言語処理系です。
+    抽象解釈ベースの型解析と、それに基づく多重ディスパッチのパフォーマンス最適化が実装されています。
+  lang:
+    - Julia
+  tags:
+    - Julia
+    - 言語処理系
+    - 型推論
+    - OSS
+  period: 2025
+  relatedlinks:
+    - https://qiita.com/abap34/items/8344a73853ff0efc252f
 
 eta:
+  category: project
   title: eta
   img: /works/img/eta.png
   repo: abap34/eta
@@ -189,7 +221,140 @@ eta:
     - https://abap34.github.io/eta-presentation
     - https://github.com/abap34/eta
 
+KoBun:
+  category: project
+  title: KoBun
+  repo: abap34/KoBun
+  short_desc:  JS Runtime without libuv ~1k lines of C
+  desc: |
+    KoBun は C 製のおもちゃの JavaScript ランタイムです．
+    HTTP サーバをホストできる程度の機能を備えています．
+  tags:
+    - JavaScript
+    - C
+  period: 2026
+  relatedlinks:
+    - https://www.abap34.com/posts/hurikaeri_2026_0.html
+  img: /works/img/kobun.webp
+
+DacQ:
+  category: project
+  title: DacQ
+  img: /works/img/dacq.png
+  repo: abap34/DacQ-v2
+  short_desc: データ分析コンペの運営プラットフォーム
+  desc: 部内データ分析コンペを開催するためのプラットフォームです．チームの作成，予測の提出，順位表，スコア推移の表示に加え，Jupyter Notebook を投稿できる議論の機能を備えています．
+  lang:
+    - Python
+    - Streamlit
+  tags:
+    - Python
+    - Streamlit
+    - 機械学習
+    - コンペティション
+  period: 2023–2024
+  relatedlinks:
+    - https://www.abap34.com/posts/dacq.html
+    - https://www.abap34.com/posts/hurikaeri_2024_0.html
+
+ml-lecture-judge:
+  category: project
+  title: ml-lecture-judge
+  img: /works/img/ml-lecture-judge.png
+  repo: abap34/ml-lecture-judge
+  short_desc: 機械学習講習会の演習用オンラインジャッジ
+  desc: 機械学習講習会の演習に使うオンラインジャッジです．React と FastAPI で実装し，Docker による提出コードの実行，Celery と Redis による採点ジョブの管理，順位表などを備えています．
+  lang:
+    - Python
+    - JavaScript
+  tags:
+    - Python
+    - React
+    - FastAPI
+    - Docker
+    - 機械学習
+  period: 2024
+  relatedlinks:
+    - https://www.abap34.com/posts/oj_abap34.html
+    - https://www.abap34.com/posts/hurikaeri_2024_0.html
+
+cms.abap34.com:
+  category: project
+  title: cms.abap34.com
+  repo: abap34/cms.abap34.com
+  short_desc: ブログ用 CMS
+  desc: |
+    このサイトのブログの CMS です。ブログ記事の作成・編集などがあります．
+    このサイトのブログで用いられている md パーサである almo を WebAssembly にコンパイルすることでサーバレスで動作しています．
+    一次保存や画像の保存なども Vercel Blob などを活用してサポートされています．
+  tags:
+    - Web
+    - WebAssembly
+    - CMS
+  period: 2026
+  relatedlinks:
+    - https://www.abap34.com/posts/cms.html
+    - https://www.abap34.com/posts/hurikaeri_2026_0.html
+  img: /works/img/cms.webp
+
+medCon:
+  category: project
+  title: medCon2021-1st-place-solution
+  img: /works/img/medcon.png
+  repo: abap34/medCon2021-1st-place-solution
+  short_desc: 全国医療AIコンテスト 2021 の優勝解法
+  desc: |
+    全国医療AIコンテスト 2021 で優勝したときの solution です。
+
+    このコンペは、第 85 回日本循環器学会学術集会で開催されたコンペで、心電図と患者情報から心筋梗塞を発見する、というコンペでした。
+
+    工夫した CV で他の参加者と比較してかなり信頼できる実験が行えたこと、比較的強力なモデルを組めたことで優勝することができました。
+  tags:
+    - 機械学習
+    - 深層学習
+    - Kaggle
+  period: 2021
+  relatedlinks:
+    - https://docs.google.com/presentation/d/1zEko7m5alvMbFL09ImxFmKA8heCwzVzMXy1fQay__lM/edit#slide=id.gcadca11317_4_47
+
+competitions:
+  category: project
+  title: "データ分析コンペの開催"
+  img: /works/img/competitions.png
+  short_desc: "データ分析コンペの開催"
+  desc: |
+    大学のサークル内のイベントとして、 5回データ分析コンペの作問と運営を行いました。
+    そのうち 2回は外部の企業と連携して開催したものです。くわしくは関連リンクのブログ記事を参照してください。
+  tags:
+    - データ分析
+    - 機械学習
+    - コンペティション
+  period: 2022 ~
+  relatedlinks:
+    - https://trap.jp/post/2518/
+    - https://trap.jp/post/1975/
+
+abap34.com:
+  category: project
+  title: abap34.com
+  img: /works/img/abap34com.png
+  repo: abap34/abap34.com
+  short_desc: このサイト
+  desc: |
+    このサイトです。ブログは almo を使って実装しています。それ以外は React です。
+  lang:
+    - HTML
+    - CSS
+    - JavaScript
+  tags:
+    - React
+    - Web
+  relatedlinks:
+    - https://www.abap34.com/blog
+  period: 2022
+
 Q_Q:
+  category: project
   title: Q_Q
   img: /works/img/q_q.png
   short_desc: SNS内の質問収集・回答システム
@@ -210,67 +375,207 @@ Q_Q:
   relatedlinks:
     - https://www.canva.com/design/DAFmIYJAcZ0/q8OUe14zuF-7xBIBPzOaEg/edit
 
-abap34.com:
-  title: abap34.com
-  img: /works/img/abap34com.png
-  repo: abap34/abap34.com
-  short_desc: このサイト
-  desc: |
-    このサイトです。ブログは almo を使って実装しています。それ以外は React です。
+
+Struct2JSONSchema.jl:
+  category: project
+  title: Struct2JSONSchema.jl
+  repo: abap34/Struct2JSONSchema.jl
+  short_desc: Julia の構造体から JSON Schema を生成するライブラリ
+  desc: Julia の構造体に対応する JSON Schema を生成するライブラリです．
   lang:
-    - HTML
-    - CSS
-    - JavaScript
-  tags:
-    - React
-    - Web
-  relatedlinks:
-    - https://www.abap34.com/blog
-  period: 2022
-
-juliatokyo11:
-  title: "Julia と歩く自動微分"
-  img: /works/img/juliatokyo11.png
-  repo:
-  short_desc: "2024年2月に開催された JuliaTokyo #11 で発表した、 自動微分に関する資料"
-  desc: |
-    自動微分は、機械学習や連続最適化のソフトウェア的基盤になる技術です。
-
-    とくに科学技術計算で広く使われる Julia では、そのコンパイラと統合するかたちで非常に多くの自動微分ライブラリの実装があります。
-
-    このトークでは、そもそもどのようなアルゴリズムによって自動微分が実現されてるかを詳しく解説し、また Juliaで実装されている各種ライブラリについて解説しています。
+    - Julia
   tags:
     - Julia
-    - 自動微分
-    - 機械学習
-    - LLVM
-    - 数値計算
-    - 言語処理系
+    - JSON Schema
+  relatedlinks:
+    - https://www.abap34.com/posts/hurikaeri_2026_0.html
+  group: other-software
 
+
+disable-workflows:
+  category: project
+  title: disable-workflows
+  repo: abap34/disable-workflows
+  short_desc: GitHub Actions のワークフローを一覧表示・無効化するツール
+  desc: GitHub Actions のワークフローを端末上で一覧表示し，不要なワークフローを選んで無効化できる TUI ツールです．
+  tags:
+    - GitHub Actions
+    - TUI
+  relatedlinks:
+    - https://www.abap34.com/posts/hurikaeri_2026_0.html
+  group: other-software
+
+Wuff:
+  category: project
+  title: Wuff
+  short_desc: 発表・配信中のコメントを画面にリアルタイムで流すツール
+  desc: 参加者のコメントを WebSocket で同期し，発表や配信の画面にリアルタイムで流すツールです．Google Cloud Run 上で動作させていました．
+  tags:
+    - Web
+    - WebSocket
+  period: 2023
+  relatedlinks:
+    - https://www.abap34.com/posts/hurikaeri_2023_0.html
+
+blog:
+  category: project
+  title: "abap34.com/blog"
+  img: /works/img/blog.png
+  repo: abap34/my-site
+  short_desc: "このサイトのブログ"
+  desc: |
+    このサイトのブログに、多くの技術記事を投稿しています。
+  tags:
+    - コンパイラ
+    - 数学
+    - 機械学習
+
+  period: 2023 ~
+  relatedlinks:
+    - https://www.abap34.com/blog
+
+better-search-highlighter:
+  category: project
+  blog_url: /posts/hurikaeri_2026_0.html#better-search-highlighter
+  title: better-search-highlighter
+  repo: abap34/better-search-highlighter
+  short_desc: ページ内の検索結果をより目立つように表示する Chrome 拡張
+  desc: 文章量の多いページでも検索に一致した箇所を見つけやすくするために，検索結果を目立たせる Chrome 拡張です．
+  tags:
+    - Chrome 拡張
+    - Web
+  relatedlinks:
+    - https://www.abap34.com/posts/hurikaeri_2026_0.html
+  group: other-software
+
+light.abap34.com:
+  category: project
+  blog_url: /posts/hurikaeri_2026_0.html#light-abap34-com
+  title: light.abap34.com
+  short_desc: しょっちゅう切れている我が家の電球のステータスサイト
+  desc: 家のどの電球が点灯し，どの電球が切れているかを表示するサイトです．
+  tags:
+    - Web
+  relatedlinks:
+    - https://light.abap34.com/
+    - https://www.abap34.com/posts/hurikaeri_2026_0.html
+  group: other-software
+
+server.abap34.com:
+  category: project
+  blog_url: /posts/hurikaeri_2024_1.html#server-abap34-com
+  title: server.abap34.com
+  img: /works/img/serverabap34com.png
+  repo: abap34/server.abap34.com
+  short_desc: SSH で接続するだけでチャットが開始されるサーバ
+  desc: SSH で接続すると GitHub アカウントによる認証を行い，端末上でリアルタイムに会話できる Go 製のチャットサーバーです．
+  lang:
+    - Go
+  tags:
+    - Go
+    - SSH
+    - TUI
+  relatedlinks:
+    - https://www.abap34.com/posts/hurikaeri_2024_1.html
+  group: other-software
+
+TerminationAnalyzer.jl:
+  category: project
+  blog_url: /posts/hurikaeri_2026_0.html#terminationanalyzer-jl
+  title: TerminationAnalyzer.jl
+  repo: abap34/TerminationAnalyzer.jl
+  short_desc: Julia 言語の停止性解析
+  desc: プログラムの停止性を解析するための Julia 製のツールです．
+  lang:
+    - Julia
+  tags:
+    - Julia
+    - プログラム解析
+    - 停止性解析
+  relatedlinks:
+    - https://www.abap34.com/posts/hurikaeri_2026_0.html
+  group: other-software
+
+Minia.jl:
+  category: project
+  blog_url: /posts/hurikaeri_2023_1.html#minia-jl
+  title: Minia.jl
+  img: /works/img/minia.png
+  repo: abap34/Minia.jl
+  short_desc: Julia にトランスパイルする小さな言語処理系
+  desc: PEG で記述した構文を解析し，Julia の抽象構文木に変換して実行する小さな言語処理系です．
+  lang:
+    - Julia
+  tags:
+    - Julia
+    - コンパイラ
+    - 言語処理系
   period: 2024
   relatedlinks:
-    - https://speakerdeck.com/abap34/julia-tokyo-number-11-toku-juliadebu-kuzi-dong-wei-fen
+    - https://www.abap34.com/posts/mini-lang.html
+  group: other-software
 
-medCon:
-  title: medCon2021-1st-place-solution
-  img: /works/img/medcon.png
-  repo: abap34/medCon2021-1st-place-solution
-  short_desc: 全国医療AIコンテスト 2021 の優勝解法
-  desc: |
-    全国医療AIコンテスト 2021 で優勝したときの solution です。
+TinyPEG.jl:
+  category: project
+  blog_url: /posts/hurikaeri_2023_1.html#tinypeg-jl
+  title: TinyPEG.jl
+  img: /works/img/tinypeg.gif
+  repo: abap34/TinyPEG.jl
+  short_desc: PEG パーサージェネレーター
+  desc: PEG による構文解析を学ぶために開発した，Julia 製の小さなパーサージェネレーターです．
+  lang:
+    - Julia
+  tags:
+    - Julia
+    - PEG
+    - パーサ
+  period: 2024
+  relatedlinks:
+    - https://www.abap34.com/posts/tinypeg.html
+  group: other-software
 
-    このコンペは、第 85 回日本循環器学会学術集会で開催されたコンペで、心電図と患者情報から心筋梗塞を発見する、というコンペでした。
+jetls_julialangja2025:
+  category: talks
+  title: JETLS.jl ─ A New Language Server for Julia
+  short_desc: JuliaLang Japan 2025 での発表
+  desc: JuliaLang Japan 2025 で，Julia の言語サーバー JETLS.jl の設計と開発について発表しました．
+  tags:
+    - Julia
+    - Language Server
+  period: 2025
+  relatedlinks:
+    - https://speakerdeck.com/abap34/jetls-dot-jl-a-new-language-server-for-julia
+    - https://www.abap34.com/posts/hurikaeri_2026_0.html
 
-    工夫した CV で他の参加者と比較してかなり信頼できる実験が行えたこと、比較的強力なモデルを組めたことで優勝することができました。
+lapisla_talk2025:
+  category: talks
+  title: 定理証明プラットフォーム lapisla.net
+  img: /works/img/lapisla.png
+  short_desc: 定理証明支援系と，成果を共有・利用する仕組みの紹介
+  desc: ハッカソンで開発した定理証明プラットフォーム lapisla.net の発表資料です．独自のカーネル，ブラウザー上で動作するエディタ，成果の共有・再利用を支える仕組みについて紹介しています．
+  tags:
+    - 定理証明支援系
+    - 形式手法
+    - Web
+  period: 2025
+  relatedlinks:
+    - https://speakerdeck.com/abap34/ding-li-zheng-ming-zhi-yuan-xi-lapisla-prover
+
+kaggle_group2024:
+  category: talks
+  title: Kaggle 班ができるまで
+  short_desc: traP Conference での発表
+  desc: traP の Kaggle 班が設立されるまでの経緯と，機械学習講習会やデータ分析コンペの運営，コミュニティの成長について振り返った発表です．
   tags:
     - 機械学習
-    - 深層学習
     - Kaggle
-  period: 2021
+    - コミュニティ
+  period: 2024
   relatedlinks:
-    - https://docs.google.com/presentation/d/1zEko7m5alvMbFL09ImxFmKA8heCwzVzMXy1fQay__lM/edit#slide=id.gcadca11317_4_47
+    - https://speakerdeck.com/abap34/kaggle-ban-gadekirumade
 
 parallelprng:
+  category: talks
   title: "並列化時代の乱数生成"
   img: /works/img/parallelprng.png
   repo:
@@ -296,17 +601,41 @@ parallelprng:
   relatedlinks:
     - https://speakerdeck.com/abap34/bing-lie-hua-shi-dai-noluan-shu-sheng-cheng
 
-mllecture:
-  title: "機械学習講習会"
+mllecture_talk2024:
+  category: talks
+  title: 東工大 traP Kaggle班 機械学習講習会 2024
   img: /works/img/ml-lec.png
-  repo: abap34/ml-lecture
-  short_desc: ""
-  desc: |
-    大学のサークルで新入生教育のために作成した機械学習の入門資料です。
-    全 7 章にわたって NN を中心に機械学習の基礎を解説しています。
+  short_desc: 全7回の機械学習講習会のスライド
+  desc: 2024年の機械学習講習会で使用したスライドです．勾配降下法，自動微分，ニューラルネットワーク，PyTorch による実装，データ分析コンペでの実践までを解説しています．
   tags:
     - 機械学習
-  period: 2023
+    - 深層学習
+    - PyTorch
+  period: 2024
   relatedlinks:
+    - https://speakerdeck.com/abap34/dong-gong-da-trap-kaggleban-ji-jie-xue-xi-jiang-xi-hui-2024
     - https://abap34.github.io/ml-lecture/
-    - https://trap.jp/post/1918/
+
+juliatokyo11:
+  category: talks
+  title: "Juliaで歩く自動微分 ━ 高速微分アルゴリズム入門"
+  img: /works/img/juliatokyo11.png
+  repo:
+  short_desc: "2024年2月に開催された JuliaTokyo #11 で発表した、 自動微分に関する資料"
+  desc: |
+    自動微分は、機械学習や連続最適化のソフトウェア的基盤になる技術です。
+
+    とくに科学技術計算で広く使われる Julia では、そのコンパイラと統合するかたちで非常に多くの自動微分ライブラリの実装があります。
+
+    このトークでは、そもそもどのようなアルゴリズムによって自動微分が実現されてるかを詳しく解説し、また Juliaで実装されている各種ライブラリについて解説しています。
+  tags:
+    - Julia
+    - 自動微分
+    - 機械学習
+    - LLVM
+    - 数値計算
+    - 言語処理系
+
+  period: 2024
+  relatedlinks:
+    - https://speakerdeck.com/abap34/julia-tokyo-number-11-toku-juliadebu-kuzi-dong-wei-fen

@@ -27,6 +27,8 @@ featured: true
 
 ## 作った・作っているもの
 
+<span id="server-abap34-com"></span>
+
 ### server.abap34.com (ssh チャットサーバ)
 
 まずは一発ギャグです。

@@ -1,4 +1,63 @@
+ss_src2026:
+  category: publications
+  title: "ss: A Slide Description Language with Dependence-Scheduled Execution"
+  authors:
+    - Yuchi Yamaguchi
+  venue: "In SPLASH Companion ’26: Companion Proceedings of the 2026 ACM SIGPLAN International Conference on Systems, Programming, Languages, and Applications: Software for Humanity"
+  pages: "39–41"
+  publisher: ACM
+  publication_date: Oct. 2026
+  doi: 10.1145/3837729.3839571
+  abstract_lang: en
+  abstract: |
+    Slides often include components that depend on information from across the presentation, such as tables of contents, page numbers, and figure numbers. In programmable slide descriptions, such computations can be written as queries over objects that satisfy specified conditions. To evaluate such queries correctly, all statements creating or updating objects that may be selected must already have executed. Otherwise, later additions and updates may be missed.
+
+    In this paper, we propose ss, a slide description language that orders statements according to their dependencies. ss conservatively estimates the object sets and properties read or written by each statement, and uses this information to reorder statements. As a result, document-wide computations can appear before their input objects are defined, without requiring users to manage evaluation order.
+
+    To our knowledge, this is the first work to explore dependence-scheduled execution in a slide description language.
+
+    We also implemented a compiler for ss and used it in a preliminary evaluation showing that its execution model can support practical slide authoring.
+  tags:
+    - Slide Description Language
+    - Programming Language
+  period: 2026
+  relatedlinks:
+    - label: Lab article
+      url: https://www.psg.c.titech.ac.jp/posts/2026-10-05-SPLASH_SRC2026.html
+    - label: Presentation
+      url: https://conf.researchr.org/details/splash-issta-2026/splash-issta-2026-student-research-competition/5/ss-A-Slide-Description-Language-with-Dependence-Scheduled-Execution
+    - label: Slides
+      url: https://www.psg.c.titech.ac.jp/files/SPLASH2026SRC_slide.pdf
+    - label: Poster
+      url: https://www.psg.c.titech.ac.jp/files/SPLASH2026SRC_poster.pdf
+
+jetls_ppl2026:
+  category: publications
+  title: "JETLS.jl: 静的解析とランタイム情報を掛け合わせたJulia言語の高機能Language Serverの実装"
+  authors:
+    - 門脇 宗平
+    - 山口 悠地
+    - 森口 草介
+    - 渡部 卓雄
+  venue: 第28回プログラミングおよびプログラミング言語ワークショップ（PPL 2026）
+  publication_date: March 9–12, 2026
+  presentation_type: Poster presentation
+  abstract_lang: ja
+  abstract: |
+    JETLS.jl は Julia コンパイラインフラを最大限活用し，既存の Language Server (LS) と比較して高機能かつ高いメンテナンス性を備えることを目指して開発されている LS である．Julia はマクロの存在，総称関数を中心とした記述スタイルなどにみられるような柔軟で動的な特性を備えており，実用的な LS の実装にはさまざまな困難や工夫すべき点が存在する． 本発表ではこのような言語で実用的な LS を実現するための実装上の選択や，残る課題とその対応策の展望などを紹介する．
+  tags:
+    - Julia
+    - Compiler
+    - Language Server
+  period: 2026
+  relatedlinks:
+    - label: Lab article
+      url: https://www.psg.c.titech.ac.jp/posts/2026-03-09-PPL2026.html
+    - label: Presentation
+      url: https://jssst-ppl.org/workshop/2026/program.html
+
 ss:
+  category: project
   title: ss
   img: /img/ss.png
   repo: abap34/ss
@@ -21,30 +80,8 @@ ss:
     - https://www.abap34.com/posts/ss_lang.html
     - https://dl.acm.org/doi/10.1145/3837729.3839571
 
-lapisla:
-  title: lapisla
-  img: /works/img/lapisla.png
-  repo: lapisla-prover/lapisla-prover
-  short_desc: Theorem Proving Assistant
-  desc: |
-    lapisla is a theorem proving assistant.
-    It provides a unique kernel, editor, and registry with the concept of making results easy to use and share.
-    I am responsible for leading the entire project and implementing the kernel and editor.
-  lang:
-    - TypeScript
-  tags:
-    - Theorem Proving Assistant
-    - Language Processing System
-    - Web
-    - TypeScript
-  period: 2025
-  relatedlinks:
-    - https://trap.jp/post/2478/
-    - https://lapisla.net
-    - https://docs.lapisla.net
-
-
 JETLS:
+  category: project
   title: JETLS.jl
   img: /works/img/jetls.png
   repo: aviatesk/JETLS.jl
@@ -54,7 +91,7 @@ JETLS:
     It utilizes the latest Julia compiler toolchain to provide advanced analysis results.
     As a team member, I work on the design and implementation of various features.
     I also participated as a Student Contributor in Google Summer of Code 2025.
-    I presented a poster about the project at PPL 2025 as well.
+    I presented a poster about the project at PPL 2026 as well.
   lang:
     - Julia
   tags:
@@ -64,52 +101,8 @@ JETLS:
     - OSS
   period: 2025-
 
-
-
-
-mu:
-  title: mu
-  img: /works/img/mu.png
-  repo: abap34/mu
-  short_desc: A language processing system with performance optimization based on multiple dispatch and type analysis
-  desc: |
-    mu is a language processing system written in Julia.
-    It implements abstract interpretation-based type analysis and performance optimization using multiple dispatch.
-  lang:
-    - Julia
-  tags:
-    - Julia
-    - Language Processing System
-    - Type Inference
-    - OSS
-  period: 2025
-  relatedlinks:
-    - https://qiita.com/abap34/items/8344a73853ff0efc252f
-
-JITrench.jl:
-  title: JITrench.jl
-  img: /works/img/jitrench.png
-  repo: abap34/JITrench.jl
-  short_desc: Automatic Differentiation Library & Deep Learning Framework
-  desc: |
-    JITrench.jl is an automatic differentiation library and deep learning framework written in Julia.
-
-    I became interested in the principles behind deep learning frameworks and implemented it from scratch.
-    It features modern deep learning framework characteristics such as Define-by-Run and explicit parameter management.
-
-    Additionally, it implements various algorithms such as quantization and computation graph optimization.
-  lang:
-    - Julia
-  tags:
-    - Julia
-    - Machine Learning
-    - Deep Learning
-    - OSS
-  period: 2021 ~ 2023
-  relatedlinks:
-    - https://www.abap34.com/posts/jitrench.html
-
 almo:
+  category: project
   title: almo
   img: /works/img/almo.png
   repo: abap34/almo
@@ -138,38 +131,75 @@ almo:
     - OSS
   period: 2023 ~
 
-blog:
-  title: "abap34.com/blog"
-  img: /works/img/blog.png
-  repo: abap34/my-site
-  short_desc: "The blog of this website"
+lapisla:
+  category: project
+  title: lapisla
+  img: /works/img/lapisla.png
+  repo: lapisla-prover/lapisla-prover
+  short_desc: Theorem Proving Assistant
   desc: |
-    Many technical articles are posted on this website's blog.
+    lapisla is a theorem proving assistant.
+    It provides a unique kernel, editor, and registry with the concept of making results easy to use and share.
+    I am responsible for leading the entire project and implementing the kernel and editor.
+  lang:
+    - TypeScript
   tags:
-    - Compiler
-    - Mathematics
-    - Machine Learning
-  period: 2023 ~
+    - Theorem Proving Assistant
+    - Language Processing System
+    - Web
+    - TypeScript
+  period: 2025
   relatedlinks:
-    - https://www.abap34.com/blog
+    - https://trap.jp/post/2478/
+    - https://lapisla.net
+    - https://docs.lapisla.net
 
-competitions:
-  title: "Data Analysis Competition Organization"
-  img: /works/img/competitions.png
-  short_desc: "Organization of Data Analysis Competitions"
+JITrench.jl:
+  category: project
+  title: JITrench.jl
+  img: /works/img/jitrench.png
+  repo: abap34/JITrench.jl
+  short_desc: Automatic Differentiation Library & Deep Learning Framework
   desc: |
-    I have organized and administered data analysis competitions 5 times as events within my university circle.
-    Two of these were held in collaboration with external companies. For more details, please refer to the related blog posts.
+    JITrench.jl is an automatic differentiation library and deep learning framework written in Julia.
+
+    I became interested in the principles behind deep learning frameworks and implemented it from scratch.
+    It features modern deep learning framework characteristics such as Define-by-Run and explicit parameter management.
+
+    Additionally, it implements various algorithms such as quantization and computation graph optimization.
+  lang:
+    - Julia
   tags:
-    - Data Analysis
+    - Julia
     - Machine Learning
-    - Competition
-  period: 2022 ~
+    - Deep Learning
+    - OSS
+  period: 2021 ~ 2023
   relatedlinks:
-    - https://trap.jp/post/2518/
-    - https://trap.jp/post/1975/
+    - https://www.abap34.com/posts/jitrench.html
+
+mu:
+  category: project
+  title: mu
+  img: /works/img/mu.png
+  repo: abap34/mu
+  short_desc: A language processing system with performance optimization based on multiple dispatch and type analysis
+  desc: |
+    mu is a language processing system written in Julia.
+    It implements abstract interpretation-based type analysis and performance optimization using multiple dispatch.
+  lang:
+    - Julia
+  tags:
+    - Julia
+    - Language Processing System
+    - Type Inference
+    - OSS
+  period: 2025
+  relatedlinks:
+    - https://qiita.com/abap34/items/8344a73853ff0efc252f
 
 eta:
+  category: project
   title: eta
   img: /works/img/eta.png
   repo: abap34/eta
@@ -188,8 +218,149 @@ eta:
     - https://abap34.github.io/eta-presentation
     - https://github.com/abap34/eta
 
+KoBun:
+  category: project
+  title: KoBun
+  repo: abap34/KoBun
+  short_desc: A small JavaScript runtime
+  desc: A small runtime that supports HTTP servers written in JavaScript, developed as an exercise in systems programming.
+  tags:
+    - JavaScript
+    - Language Processing System
+  period: 2026
+  relatedlinks:
+    - https://www.abap34.com/posts/hurikaeri_2026_0.html
+  img: /works/img/kobun.webp
+
+DacQ:
+  category: project
+  title: DacQ
+  img: /works/img/dacq.png
+  repo: abap34/DacQ-v2
+  short_desc: A platform for running data analysis competitions
+  desc: A platform for student data analysis competitions, with teams, prediction submissions, leaderboards, score histories, and discussions that support Jupyter Notebook uploads.
+  lang:
+    - Python
+    - Streamlit
+  tags:
+    - Python
+    - Streamlit
+    - Machine Learning
+    - Competition
+  period: 2023–2024
+  relatedlinks:
+    - https://www.abap34.com/posts/dacq.html
+    - https://www.abap34.com/posts/hurikaeri_2024_0.html
+
+ml-lecture-judge:
+  category: project
+  title: ml-lecture-judge
+  img: /works/img/ml-lecture-judge.png
+  repo: abap34/ml-lecture-judge
+  short_desc: An online judge for machine learning exercises
+  desc: An online judge for machine learning workshops, built with React and FastAPI. It uses Docker to run submitted code and Celery with Redis to manage judging jobs, and includes leaderboards.
+  lang:
+    - Python
+    - JavaScript
+  tags:
+    - Python
+    - React
+    - FastAPI
+    - Docker
+    - Machine Learning
+  period: 2024
+  relatedlinks:
+    - https://www.abap34.com/posts/oj_abap34.html
+    - https://www.abap34.com/posts/hurikaeri_2024_0.html
+
+cms.abap34.com:
+  category: project
+  title: cms.abap34.com
+  repo: abap34/cms.abap34.com
+  short_desc: A blog CMS for writing from a phone
+  desc: A CMS that runs almo as WebAssembly in the browser to edit and preview Markdown. It supports writing from a phone, pasting images, and automatically saving drafts.
+  tags:
+    - Web
+    - WebAssembly
+    - CMS
+  period: 2026
+  relatedlinks:
+    - https://www.abap34.com/posts/cms.html
+    - https://www.abap34.com/posts/hurikaeri_2026_0.html
+  img: /works/img/cms.webp
+
+medCon:
+  category: project
+  title: medCon2021-1st-place-solution
+  img: /works/img/medcon.png
+  repo: abap34/medCon2021-1st-place-solution
+  short_desc: Winner of the 2021 National Medical AI Contest
+  desc: |
+    This is the solution that won the 2021 National Medical AI Contest.
+
+    The competition was held at the 85th Annual Meeting of the Japanese Circulation Society, where participants aimed to detect myocardial infarction based on ECG and patient data.
+
+    The winning approach leveraged carefully designed cross-validation and powerful models to outperform other participants.
+  tags:
+    - Machine Learning
+    - Deep Learning
+    - Kaggle
+  period: 2021
+  relatedlinks:
+    - https://docs.google.com/presentation/d/1zEko7m5alvMbFL09ImxFmKA8heCwzVzMXy1fQay__lM/edit#slide=id.gcadca11317_4_47
+
+competitions:
+  category: project
+  title: "Data Analysis Competition Organization"
+  img: /works/img/competitions.png
+  short_desc: "Organization of Data Analysis Competitions"
+  desc: |
+    I have organized and administered data analysis competitions 5 times as events within my university circle.
+    Two of these were held in collaboration with external companies. For more details, please refer to the related blog posts.
+  tags:
+    - Data Analysis
+    - Machine Learning
+    - Competition
+  period: 2022 ~
+  relatedlinks:
+    - https://trap.jp/post/2518/
+    - https://trap.jp/post/1975/
+
+Struct2JSONSchema.jl:
+  category: project
+  title: Struct2JSONSchema.jl
+  repo: abap34/Struct2JSONSchema.jl
+  short_desc: Generate JSON Schema from Julia structs
+  desc: A library that generates JSON Schema from Julia structs. It is also used in JETLS.jl.
+  lang:
+    - Julia
+  tags:
+    - Julia
+    - JSON Schema
+  relatedlinks:
+    - https://www.abap34.com/posts/hurikaeri_2026_0.html
+
+abap34.com:
+  category: project
+  title: abap34.com
+  img: /works/img/abap34com.png
+  repo: abap34/abap34.com
+  short_desc: This Website
+  desc: |
+    This is my website. The blog is implemented using almo, while everything else is built with React.
+  lang:
+    - HTML
+    - CSS
+    - JavaScript
+  tags:
+    - React
+    - Web
+  relatedlinks:
+    - https://www.abap34.com/blog
+  period: 2022
 
 Q_Q:
+  category: project
   title: Q_Q
   img: /works/img/q_q.png
   short_desc: Question Collection and Answering System for SNS
@@ -210,65 +381,188 @@ Q_Q:
   relatedlinks:
     - https://www.canva.com/design/DAFmIYJAcZ0/q8OUe14zuF-7xBIBPzOaEg/edit
 
-abap34.com:
-  title: abap34.com
-  img: /works/img/abap34com.png
-  repo: abap34/abap34.com
-  short_desc: This Website
-  desc: |
-    This is my website. The blog is implemented using almo, while everything else is built with React.
-  lang:
-    - HTML
-    - CSS
-    - JavaScript
+disable-workflows:
+  category: project
+  title: disable-workflows
+  repo: abap34/disable-workflows
+  short_desc: A terminal UI for listing and disabling GitHub Actions workflows
+  desc: A terminal tool for listing GitHub Actions workflows and selecting unwanted workflows to disable.
   tags:
-    - React
+    - GitHub Actions
+    - TUI
+  relatedlinks:
+    - https://www.abap34.com/posts/hurikaeri_2026_0.html
+
+Wuff:
+  category: project
+  title: Wuff
+  short_desc: Real-time comments for presentations and streams
+  desc: A tool that synchronizes audience comments over WebSocket and displays them over presentations or live streams. It was hosted on Google Cloud Run.
+  tags:
     - Web
+    - WebSocket
+  period: 2023
+  relatedlinks:
+    - https://www.abap34.com/posts/hurikaeri_2023_0.html
+
+blog:
+  category: project
+  title: "abap34.com/blog"
+  img: /works/img/blog.png
+  repo: abap34/my-site
+  short_desc: "The blog of this website"
+  desc: |
+    Many technical articles are posted on this website's blog.
+  tags:
+    - Compiler
+    - Mathematics
+    - Machine Learning
+  period: 2023 ~
   relatedlinks:
     - https://www.abap34.com/blog
-  period: 2022
 
-juliatokyo11:
-  title: "Automatic Differentiation with Julia"
-  img: /works/img/juliatokyo11.png
-  short_desc: "A presentation on automatic differentiation at JuliaTokyo #11 in February 2024"
-  desc: |
-    Automatic differentiation is a foundational technology in machine learning and continuous optimization.
+better-search-highlighter:
+  category: project
+  blog_url: /posts/hurikaeri_2026_0.html#better-search-highlighter
+  title: better-search-highlighter
+  repo: abap34/better-search-highlighter
+  short_desc: A Chrome extension that makes search matches easier to find
+  desc: A Chrome extension that emphasizes search matches to make them easier to locate on text-heavy pages.
+  tags:
+    - Chrome Extension
+    - Web
+  relatedlinks:
+    - https://www.abap34.com/posts/hurikaeri_2026_0.html
+  group: other-software
 
-    Julia, widely used for scientific computing, has numerous automatic differentiation libraries deeply integrated with its compiler.
+light.abap34.com:
+  category: project
+  blog_url: /posts/hurikaeri_2026_0.html#light-abap34-com
+  title: light.abap34.com
+  short_desc: A status page for the lights at home
+  desc: A website showing which light bulbs at home still work and which have burned out.
+  tags:
+    - Web
+  relatedlinks:
+    - https://light.abap34.com/
+    - https://www.abap34.com/posts/hurikaeri_2026_0.html
+  group: other-software
 
-    This talk provides an in-depth explanation of the algorithms behind automatic differentiation and introduces various Julia-based automatic differentiation libraries.
+server.abap34.com:
+  category: project
+  blog_url: /posts/hurikaeri_2024_1.html#server-abap34-com
+  title: server.abap34.com
+  img: /works/img/serverabap34com.png
+  repo: abap34/server.abap34.com
+  short_desc: A chat server accessed over SSH
+  desc: A chat server written in Go. Users connect over SSH, authenticate with a GitHub account, and chat in real time from the terminal.
+  lang:
+    - Go
+  tags:
+    - Go
+    - SSH
+    - TUI
+  relatedlinks:
+    - https://www.abap34.com/posts/hurikaeri_2024_1.html
+  group: other-software
+
+TerminationAnalyzer.jl:
+  category: project
+  blog_url: /posts/hurikaeri_2026_0.html#terminationanalyzer-jl
+  title: TerminationAnalyzer.jl
+  repo: abap34/TerminationAnalyzer.jl
+  short_desc: Termination analysis implemented in Julia
+  desc: A Julia tool for analyzing program termination.
+  lang:
+    - Julia
   tags:
     - Julia
-    - Automatic Differentiation
-    - Machine Learning
-    - LLVM
-    - Numerical Computing
+    - Program Analysis
+    - Termination Analysis
+  relatedlinks:
+    - https://www.abap34.com/posts/hurikaeri_2026_0.html
+  group: other-software
+
+Minia.jl:
+  category: project
+  blog_url: /posts/hurikaeri_2023_1.html#minia-jl
+  title: Minia.jl
+  img: /works/img/minia.png
+  repo: abap34/Minia.jl
+  short_desc: A small language that transpiles to Julia
+  desc: A small language implementation that parses a PEG grammar, converts programs to Julia abstract syntax trees, and executes them.
+  lang:
+    - Julia
+  tags:
+    - Julia
+    - Compiler
     - Language Processing System
   period: 2024
   relatedlinks:
-    - https://speakerdeck.com/abap34/julia-tokyo-number-11-toku-juliadebu-kuzi-dong-wei-fen
+    - https://www.abap34.com/posts/mini-lang.html
+  group: other-software
 
-medCon:
-  title: medCon2021-1st-place-solution
-  img: /works/img/medcon.png
-  repo: abap34/medCon2021-1st-place-solution
-  short_desc: Winner of the 2021 National Medical AI Contest
-  desc: |
-    This is the solution that won the 2021 National Medical AI Contest.
+TinyPEG.jl:
+  category: project
+  blog_url: /posts/hurikaeri_2023_1.html#tinypeg-jl
+  title: TinyPEG.jl
+  img: /works/img/tinypeg.gif
+  repo: abap34/TinyPEG.jl
+  short_desc: A PEG parser generator written in Julia
+  desc: A small PEG parser generator developed in Julia to explore parsing expression grammars.
+  lang:
+    - Julia
+  tags:
+    - Julia
+    - PEG
+    - Parser
+  period: 2024
+  relatedlinks:
+    - https://www.abap34.com/posts/tinypeg.html
+  group: other-software
 
-    The competition was held at the 85th Annual Meeting of the Japanese Circulation Society, where participants aimed to detect myocardial infarction based on ECG and patient data.
+jetls_julialangja2025:
+  category: talks
+  title: JETLS.jl ─ A New Language Server for Julia
+  short_desc: A talk at JuliaLang Japan 2025
+  desc: A talk at JuliaLang Japan 2025 about the design and development of the Julia language server JETLS.jl.
+  tags:
+    - Julia
+    - Language Server
+  period: 2025
+  relatedlinks:
+    - https://speakerdeck.com/abap34/jetls-dot-jl-a-new-language-server-for-julia
+    - https://www.abap34.com/posts/hurikaeri_2026_0.html
 
-    The winning approach leveraged carefully designed cross-validation and powerful models to outperform other participants.
+lapisla_talk2025:
+  category: talks
+  title: The lapisla.net Theorem Proving Platform
+  img: /works/img/lapisla.png
+  short_desc: A talk on a theorem prover and its ecosystem for sharing and reusing proofs
+  desc: A presentation on lapisla.net, a theorem proving platform developed at a hackathon, covering its kernel, browser-based editor, and ecosystem for sharing and reusing proofs.
+  tags:
+    - Theorem Proving Assistant
+    - Formal Methods
+    - Web
+  period: 2025
+  relatedlinks:
+    - https://speakerdeck.com/abap34/ding-li-zheng-ming-zhi-yuan-xi-lapisla-prover
+
+kaggle_group2024:
+  category: talks
+  title: How the Kaggle Group Came to Be
+  short_desc: A talk at traP Conference
+  desc: A talk about the founding of the traP Kaggle group, running machine learning workshops and data analysis competitions, and the growth of the community.
   tags:
     - Machine Learning
-    - Deep Learning
     - Kaggle
-  period: 2021
+    - Community
+  period: 2024
   relatedlinks:
-    - https://docs.google.com/presentation/d/1zEko7m5alvMbFL09ImxFmKA8heCwzVzMXy1fQay__lM/edit#slide=id.gcadca11317_4_47
+    - https://speakerdeck.com/abap34/kaggle-ban-gadekirumade
 
 parallelprng:
+  category: talks
   title: "Pseudo-Random Number Generation in the Era of Parallel Computing"
   img: /works/img/parallelprng.png
   short_desc: A presentation on pseudo-random number generation and parallel computing
@@ -291,16 +585,39 @@ parallelprng:
   relatedlinks:
     - https://speakerdeck.com/abap34/bing-lie-hua-shi-dai-noluan-shu-sheng-cheng
 
-mllecture:
-  title: "Machine Learning Workshop"
+mllecture_talk2024:
+  category: talks
+  title: traP Kaggle Group Machine Learning Workshop 2024
   img: /works/img/ml-lec.png
-  repo: abap34/ml-lecture
-  short_desc: ""
-  desc: |
-    An introductory machine learning material created for educating new members in my university’s student circle.
-    There are 7 chapters covering the fundamentals of machine learning, focusing primarily on neural networks.
+  short_desc: Slides for a seven-part machine learning workshop
+  desc: Slides from the 2024 machine learning workshop, covering gradient descent, automatic differentiation, neural networks, implementation in PyTorch, and data analysis competitions.
   tags:
     - Machine Learning
-  period: 2023
+    - Deep Learning
+    - PyTorch
+  period: 2024
   relatedlinks:
+    - https://speakerdeck.com/abap34/dong-gong-da-trap-kaggleban-ji-jie-xue-xi-jiang-xi-hui-2024
     - https://abap34.github.io/ml-lecture/
+
+juliatokyo11:
+  category: talks
+  title: "Automatic Differentiation with Julia"
+  img: /works/img/juliatokyo11.png
+  short_desc: "A presentation on automatic differentiation at JuliaTokyo #11 in February 2024"
+  desc: |
+    Automatic differentiation is a foundational technology in machine learning and continuous optimization.
+
+    Julia, widely used for scientific computing, has numerous automatic differentiation libraries deeply integrated with its compiler.
+
+    This talk provides an in-depth explanation of the algorithms behind automatic differentiation and introduces various Julia-based automatic differentiation libraries.
+  tags:
+    - Julia
+    - Automatic Differentiation
+    - Machine Learning
+    - LLVM
+    - Numerical Computing
+    - Language Processing System
+  period: 2024
+  relatedlinks:
+    - https://speakerdeck.com/abap34/julia-tokyo-number-11-toku-juliadebu-kuzi-dong-wei-fen

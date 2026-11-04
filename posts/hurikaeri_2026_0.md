@@ -186,11 +186,11 @@ console.log("listening", server.hostname, server.port);
   - Julia の struct を対応する JSONSchema にするやつ．結構便利．JETLS.jl で使われてます．
 - [abap34/abstract-interpretation.lean](https://github.com/abap34/abstract-interpretation.lean)
   - 抽象解釈の理論の形式化
-- [abap34/TerminationAnalyzer.jl](https://github.com/abap34/TerminationAnalyzer.jl)
+- <span id="terminationanalyzer-jl"></span>[abap34/TerminationAnalyzer.jl](https://github.com/abap34/TerminationAnalyzer.jl)
   - 停止性解析をするやつ
-- [abap34/better-search-highlighter](https://github.com/abap34/better-search-highlighter)
+- <span id="better-search-highlighter"></span>[abap34/better-search-highlighter](https://github.com/abap34/better-search-highlighter)
   - 標準のよりもうちょっと目立って見つけやすい検索ができる Chrome 拡張．文字多いページだと標準の検索で引っかかってもどこにあるかわかんないんですよね．
-- [https://light.abap34.com/](https://light.abap34.com/)
+- <span id="light-abap34-com"></span>[https://light.abap34.com/](https://light.abap34.com/)
   - 今住んでいる家はインフラがイカれており，LED 電球だろうと一ヶ月くらいで切れ始めるで有名です．そこで家の電気のうちどれが生きていてどれが死んでいるかのステータスサイトを作りました．隠し要素もあるので遊んでみてください．また，お金持ちの読者の方がいたらどうか電球を買ってください．
 
 他にも頼まれて多少お金がパソコンカタカタなどしていて，おかげさまで電球を買い換えることができています．みなさまありがとうございます．引っ越したい．

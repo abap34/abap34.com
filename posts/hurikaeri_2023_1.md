@@ -81,6 +81,8 @@ Juilaの対面のイベントに参加するのは5年前、高校1年生の時�
 などなどついて結構いい感じです。
 
 
+<span id="minia-jl"></span>
+
 ### Minia.jl
 
 Juliaで書いた処理系です。
@@ -92,6 +94,8 @@ PEGで構文を書いて、JuiaのASTに変換して実行するみたいなや�
 
 
 どちらかというと、付随して書いた [3時間で作る自作言語のJuliaトランスパイラ](https://www.abap34.com/posts/mini-lang.html) の評判が良かったです。
+
+<span id="tinypeg-jl"></span>
 
 ### TinyPEG.jl
 
