@@ -194,7 +194,6 @@ Web フロントエンド・バックエンド開発・運用の経験があり�
 - 初年度の開催記録 [[post]](https://trap.jp/post/1918/)
 - 開催経験から得られた知見をまとめたブログ [[post]](https://www.abap34.com/posts/community_competetion_tips.html)
 
-そのほか， Google Summer of Code での取り組みや関連する OSS 活動，コミュニティ活動などが評価され，2026年度の東京科学大学生リーダーシップ賞を受賞しました．
 
 ### 取り組みたい仕事・働き方など
 
