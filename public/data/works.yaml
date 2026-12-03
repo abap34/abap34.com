@@ -89,8 +89,8 @@ JETLS:
   desc: |
     JETLS.jl は Julia の次世代 Language Server です。
     最新の Julia コンパイラツールチェインを利用して、高度な解析結果を提供します。
-    チームメンバの一人として，さまざまな機能の設計・実装を担当しています。
-    Google of Summer of Code 2025 の Student Contributor として参加もしていました．
+    いくつかの主要な機能の開発に関わりました．
+    Google of Summer of Code 2025 の Student Contributor として参加していました．
     また，内容について PPL 2026 でポスター発表を行いました．
   lang:
     - Julia
