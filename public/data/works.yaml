@@ -542,7 +542,7 @@ regressiontestselector_juliacon2026:
   category: talks
   title: "RegressionTestSelector.jl: Regression Test Selector for the Julia language"
   short_desc: JuliaCon Local Tokyo での発表
-  desc: Julia 向けの回帰テスト選択器 RegressionTestSelector.jl の基礎と実装，Julia 特有の課題について紹介した発表です．
+  desc: Julia 向けの Regression Test Selector である RegressionTestSelector.jl の基礎と実装，Julia 特有の課題について紹介した発表です．
   tags:
     - Julia
     - 回帰テスト
