@@ -181,6 +181,8 @@ a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visib
 .content :is(h1, h2):not(.footnote-heading)::before { content: counter(note-section, decimal-leading-zero); position: absolute; top: 0.25em; left: 0; color: var(--accent); font: 400 0.8em/1.6 var(--font-mono); white-space: nowrap; }
 .content h3:not(.related-title) { position: relative; counter-increment: note-subsection; padding-left: 2em; }
 .content h3:not(.related-title)::before { content: counter(note-section) '.' counter(note-subsection); position: absolute; top: 0.25em; left: 0; color: var(--muted); font: 400 0.7em/1.6 var(--font-mono); white-space: nowrap; }
+.content :is(.link-card, .responsive-card) :is(h1, h2, h3) { counter-increment: none; counter-reset: none; padding-left: 0; }
+.content :is(.link-card, .responsive-card) :is(h1, h2, h3)::before { content: none; }
 .content > h2:first-of-type { margin-top: 0.75rem; }
 /* almo がブロックの直後に出力する改行による二重の余白を避ける． */
 .content :is(h1, h2, h3, h4, h5, h6, p, ul, ol, pre, table, .code-block, .math-block, blockquote) + br { display: none; }
@@ -225,9 +227,9 @@ pre code.hljs { padding: 0; background: transparent; line-height: inherit; }
 .cb-pre { min-width: 0; margin: 0; padding: 0.85rem; }
 
 /* 横長の数式や表だけをスクロールし，ページ全体の幅を保つ． */
-.content table { display: block; max-width: 100%; width: max-content; overflow-x: auto; margin: 1.5em 0; border-collapse: collapse; background: var(--paper); font-size: 0.88em; line-height: 1.7; }
-table th, table td { padding: 0.65em 0.85em; border: 1px solid var(--border); vertical-align: top; }
-table th { text-align: left; background: var(--wash); font-weight: 600; }
+.content table { display: block; max-width: 100%; width: max-content; overflow-x: auto; margin: 1.5em 0; border-collapse: collapse; background: var(--paper); font-size: 0.88em; line-height: 1.55; }
+table th, table td { padding: 0.45em 0.7em; border: 1px solid var(--border); vertical-align: top; overflow-wrap: normal; }
+table th { text-align: left; background: var(--wash); font-weight: 600; white-space: nowrap; }
 table tbody tr:nth-child(even) { background: var(--wash); }
 .math-block { max-width: 100%; overflow-x: auto; overflow-y: hidden; margin: 1em 0; padding: 0.35em 0; font-size: 0.95em; }
 /* 本文の基準線を MathJax まで引き継ぐ．囲みをスクロール領域にすると基準線が底辺に変わる． */

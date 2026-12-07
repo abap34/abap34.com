@@ -467,28 +467,30 @@ There are still things to tighten up (both places where more could be skipped an
 <details>
 <summary>Test runs for each commit of StatsBase.jl</summary>
 
-| k | Commit | Commit message | Summary of the change | Changed files | Paths filter | RTS.jl | Paths filter + RTS.jl | Why everything ran | Missed |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 6468df77 | Bump julia-actions/cache from 2 to 3 (#996) | Bumps julia-actions/cache in CI from v2 to v3 | .github/workflows/ci.yml | does not run | none (0/478) | does not run | — | — |
-| 2 | 3e5382fa | Bump codecov/codecov-action from 5 to 6 (#997) | Bumps codecov/codecov-action in CI from v5 to v6 | .github/workflows/ci.yml | does not run | none (0/478) | does not run | — | — |
-| 3 | 2ca4b277 | CompatHelper: bump compat for LogExpFunctions to 1, (keep existing compat) (#1000) | Widens the compat of LogExpFunctions from `0.3` to `0.3, 1`; bumps the version from 0.34.10 to 0.34.11 | Project.toml | runs | all (478/478) | all (478/478) | The resolved dependencies changed (`another environment: DocStringExtensions 0.10.2`) | 0 |
-| 4 | 5fda38f4 | Bump julia-actions/setup-julia from 2 to 3 (#999) | Bumps julia-actions/setup-julia in CI from v2 to v3 | .github/workflows/ci.yml | does not run | none (0/478) | does not run | — | — |
-| 5 | eafd9354 | Fix `var`/`std` along a dimension with `UnitWeights` (#1001) | In weighted `var`/`std` along a dimension, compares the length of the weights with `size(v, dim)` instead of `length(v)` (1 line); adds tests; bumps the version to 0.34.12 | Project.toml, src/moments.jl, test/moments.jl | runs | some (1/478) | some (1/478) | — | 0 |
-| 6 | b8d458ae | Add hsm_mode: Half-Sample Mode for continuous data (#984) | Adds the keyword argument `method` (`:frequency`, `:halfsample`) to `mode` and `_hsm_mode`, which computes the Half-Sample Mode; renames the former body to `_frequency_mode`; adds a docstring and tests | src/scalarstats.jl, test/scalarstats.jl | runs | all (504/504) | all (504/504) | A method that may have run at load time, `Base.MPFR.BigFloat(::StatsBase.Mad_constant)`, changed or reads a changed type. `Mad_constant` is the type defined by `@irrational mad_constant` in the same file. Why it was judged changed has not been investigated | 0 |
-| 7 | f450868b | Bump codecov/codecov-action from 6 to 7 (#1002) | Bumps codecov/codecov-action in CI from v6 to v7 | .github/workflows/ci.yml | does not run | none (0/504) | does not run | — | — |
-| 8 | 5ca1ea1b | Bump actions/checkout from 6 to 7 (#1003) | Bumps actions/checkout in CI from v6 to v7 | .github/workflows/ci.yml | does not run | none (0/504) | does not run | — | — |
-| 9 | 3d939ef9 | Fix OOM/hang in histrange when bin width is below floating-point res (#1004) | In `histrange`, keeps the step and the bin width at least the floating-point spacing of the values (`eps`); fixes the OutOfMemoryError/hang with large identical values (issue 972); adds tests | src/hist.jl, test/hist.jl | runs | some (1/504) | some (1/504) | — | 0 |
-| 10 | 58933b24 | Support JET@0.11 in tests (#993) | Changes the compat of JET from `0.9.18, 0.10` to `0.9.18, 0.12`; wraps `@irrational mad_constant` in `@static if !isdefined(@__MODULE__, :Mad_constant)`; changes one check in src/pairwise.jl to `keys(first(x)) == keys(first(y))`; changes how test/jet.jl calls JET | Project.toml, src/pairwise.jl, src/scalarstats.jl, test/jet.jl | runs | all (504/504) | all (504/504) | A definition that is not a method changed (the `@irrational mad_constant …` line of src/scalarstats.jl) | 0 |
-| 11 | ad500fba | Fix: don't sample elements with weight 0 (#983) | In weighted `sample`, steps back over elements of weight 0 when floating-point error leaves the cumulative weight short (6 lines); adds a test for issue #982 | src/sampling.jl, test/sampling.jl | runs | some (31/505) | some (31/505) | — | 0 |
-| 12 | cfe56047 | Escape pipes when writing a CoefTable as markdown (#1007) | Adds `escape_markdown_pipes`, which escapes vertical bars in cells and row/column names when writing a CoefTable as markdown; adds Markdown to the test dependencies | Project.toml, src/statmodels.jl, test/statmodels.jl | runs | some (35/510) | some (35/510) | — | 0 |
-| 13 | 93abd51b | Bump version from 0.34.12 to 0.34.13 | Only bumps the version from 0.34.12 to 0.34.13 | Project.toml | runs | none (0/510) | none (0/510) | — | 0 |
-| 14 | fcde3fca | Use IEEE comparison in binindex (#1010) | Changes the comparison in `binindex` from `isless` to `<`, treating -0.0 and 0.0 alike; removes `_normalize_zero` and the check that errors on ranges containing -0.0; adds tests | src/hist.jl, test/hist.jl | runs | some (69/510) | some (69/510) | — | 0 |
-| 15 | 326f6732 | CompatHelper: bump compat for JET in [extras] to 0.13, (keep existing compat) (#1014) | Adds 0.13 to the compat of JET in extras (`0.9.18, 0.12, 0.13`) | Project.toml | runs | none (0/510) | none (0/510) | — | 0 |
-| 16 | 21080041 | Test on the minimum supported Julia version in CI (#1024) | Changes the minimum Julia tested in CI from `'min-patch'` to `'min'` | .github/workflows/ci.yml | does not run | none (0/510) | does not run | — | — |
-| 17 | dbf6053e | Replace CompatHelper with Dependabot (#1023) | Removes the CompatHelper workflow and adds Julia dependency updates to dependabot.yml; adds `[workspace]` (`projects = ["docs"]`) to Project.toml | .github/dependabot.yml, .github/workflows/CompatHelper.yml, Project.toml | runs | none (0/510) | none (0/510) | — | 0 |
-| 18 | e5603c29 | Accept abstract matrices in CoefTable (#1020) | The CoefTable constructor accepts any `AbstractMatrix`, not only `Matrix`; takes the columns with `eachcol`; adds tests | src/statmodels.jl, test/statmodels.jl | runs | some (24/511) | some (24/511) | — | 0 |
-| 19 | 48662454 | Follow-up to #1020: store column views in CoefTable and reject offset arrays (#1026) | CoefTable keeps the columns as `eachcol` views instead of copies; rejects arrays whose indices do not start at 1 with `Base.require_one_based_indexing`; adds tests | src/statmodels.jl, test/statmodels.jl | runs | some (36/512) | some (36/512) | — | 0 |
-| 20 | 26e7554f | Use the intended fallback threshold in Algorithm D (#1022) | Fixes the threshold for switching from Algorithm D to Algorithm A from `n/13` to `13n`; returns early when n == 0 and returns `x` at the end; passes subarrays as views; adds tests; bumps the version to 0.34.14 | Project.toml, src/sampling.jl, test/sampling.jl | runs | some (36/517) | some (36/517) | — | 0 |
+Filter is the Paths filter. ○ means the tests run and × means they do not. The RTS.jl columns give the number of test items run out of all of them.
+
+| k | Commit message | Summary of the change | Filter | RTS.jl | Filter + RTS.jl |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Bump julia-actions/cache from 2 to 3 (#996) | Bumps julia-actions/cache in CI to v3 | × | 0/478 | × |
+| 2 | Bump codecov/codecov-action from 5 to 6 (#997) | Bumps codecov-action in CI to v6 | × | 0/478 | × |
+| 3 | CompatHelper: bump compat for LogExpFunctions to 1, (keep existing compat) (#1000) | Widens the compat of LogExpFunctions; bumps the version | ○ | 478/478 | 478/478 |
+| 4 | Bump julia-actions/setup-julia from 2 to 3 (#999) | Bumps setup-julia in CI to v3 | × | 0/478 | × |
+| 5 | Fix `var`/`std` along a dimension with `UnitWeights` (#1001) | Fixes the length check in weighted `var`/`std` (1 line); adds tests | ○ | 1/478 | 1/478 |
+| 6 | Add hsm_mode: Half-Sample Mode for continuous data (#984) | Adds the Half-Sample Mode to `mode`; adds tests | ○ | 504/504 | 504/504 |
+| 7 | Bump codecov/codecov-action from 6 to 7 (#1002) | Bumps codecov-action in CI to v7 | × | 0/504 | × |
+| 8 | Bump actions/checkout from 6 to 7 (#1003) | Bumps actions/checkout in CI to v7 | × | 0/504 | × |
+| 9 | Fix OOM/hang in histrange when bin width is below floating-point res (#1004) | Fixes the OOM/hang in `histrange`; adds tests | ○ | 1/504 | 1/504 |
+| 10 | Support JET@0.11 in tests (#993) | Changes the compat of JET; wraps `@irrational mad_constant` in `@static if` | ○ | 504/504 | 504/504 |
+| 11 | Fix: don't sample elements with weight 0 (#983) | Weighted `sample` no longer picks elements of weight 0; adds a test | ○ | 31/505 | 31/505 |
+| 12 | Escape pipes when writing a CoefTable as markdown (#1007) | Escapes vertical bars in the markdown output of CoefTable; adds tests | ○ | 35/510 | 35/510 |
+| 13 | Bump version from 0.34.12 to 0.34.13 | Only bumps the version | ○ | 0/510 | 0/510 |
+| 14 | Use IEEE comparison in binindex (#1010) | Changes the comparison in `binindex` to `<`; adds tests | ○ | 69/510 | 69/510 |
+| 15 | CompatHelper: bump compat for JET in [extras] to 0.13, (keep existing compat) (#1014) | Adds 0.13 to the compat of JET in extras | ○ | 0/510 | 0/510 |
+| 16 | Test on the minimum supported Julia version in CI (#1024) | Changes the minimum Julia tested in CI | × | 0/510 | × |
+| 17 | Replace CompatHelper with Dependabot (#1023) | Replaces CompatHelper with Dependabot; adds `[workspace]` | ○ | 0/510 | 0/510 |
+| 18 | Accept abstract matrices in CoefTable (#1020) | CoefTable accepts `AbstractMatrix`; adds tests | ○ | 24/511 | 24/511 |
+| 19 | Follow-up to #1020: store column views in CoefTable and reject offset arrays (#1026) | CoefTable keeps columns as views and rejects offset arrays; adds tests | ○ | 36/512 | 36/512 |
+| 20 | Use the intended fallback threshold in Algorithm D (#1022) | Fixes the threshold in Algorithm D; adds tests | ○ | 36/517 | 36/517 |
 
 </details>
 

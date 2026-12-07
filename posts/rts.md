@@ -485,28 +485,30 @@ Paths filter を入れるだけで 3 割ほどの時間が削減できていま�
 <details> 
 <summary>StatsBase.jl のコミットごとのテスト実行結果</summary>
 
-| k | コミット | コミットメッセージ | 変更の概要 | 変更したファイル | パスのフィルタ | RTS.jl | パスのフィルタ + RTS.jl | 全実行の理由 | 見逃し |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 6468df77 | Bump julia-actions/cache from 2 to 3 (#996) | CI の julia-actions/cache を v2 から v3 に上げる | .github/workflows/ci.yml | 動かさない | 選ばない（0/478） | 実行しない | — | — |
-| 2 | 3e5382fa | Bump codecov/codecov-action from 5 to 6 (#997) | CI の codecov/codecov-action を v5 から v6 に上げる | .github/workflows/ci.yml | 動かさない | 選ばない（0/478） | 実行しない | — | — |
-| 3 | 2ca4b277 | CompatHelper: bump compat for LogExpFunctions to 1, (keep existing compat) (#1000) | LogExpFunctions の compat を `0.3` から `0.3, 1` に広げる．バージョンを 0.34.10 から 0.34.11 に上げる | Project.toml | 動かす | 全実行（478/478） | 全実行（478/478） | 依存の解決結果が変わった（`another environment: DocStringExtensions 0.10.2`） | 0 |
-| 4 | 5fda38f4 | Bump julia-actions/setup-julia from 2 to 3 (#999) | CI の julia-actions/setup-julia を v2 から v3 に上げる | .github/workflows/ci.yml | 動かさない | 選ばない（0/478） | 実行しない | — | — |
-| 5 | eafd9354 | Fix `var`/`std` along a dimension with `UnitWeights` (#1001) | 次元に沿った重みつきの `var`・`std` で，重みの長さを `length(v)` ではなく `size(v, dim)` と比べる（1 行）．テストを足す．バージョンを 0.34.12 に上げる | Project.toml，src/moments.jl，test/moments.jl | 動かす | 一部（1/478） | 一部（1/478） | — | 0 |
-| 6 | b8d458ae | Add hsm_mode: Half-Sample Mode for continuous data (#984) | `mode` にキーワード引数 `method`（`:frequency`・`:halfsample`）を足し，Half-Sample Mode を求める `_hsm_mode` を足す．これまでの本体は `_frequency_mode` に改名する．docstring とテストを足す | src/scalarstats.jl，test/scalarstats.jl | 動かす | 全実行（504/504） | 全実行（504/504） | 読み込み時に走ったかもしれないメソッド `Base.MPFR.BigFloat(::StatsBase.Mad_constant)` が変わった，または変わった型を読む．`Mad_constant` は同じファイルの `@irrational mad_constant` が定義する型．変わったと判定された原因は未調査 | 0 |
-| 7 | f450868b | Bump codecov/codecov-action from 6 to 7 (#1002) | CI の codecov/codecov-action を v6 から v7 に上げる | .github/workflows/ci.yml | 動かさない | 選ばない（0/504） | 実行しない | — | — |
-| 8 | 5ca1ea1b | Bump actions/checkout from 6 to 7 (#1003) | CI の actions/checkout を v6 から v7 に上げる | .github/workflows/ci.yml | 動かさない | 選ばない（0/504） | 実行しない | — | — |
-| 9 | 3d939ef9 | Fix OOM/hang in histrange when bin width is below floating-point res (#1004) | `histrange` で刻みと bin の幅を値の浮動小数点の間隔（`eps`）以上にする．大きな同じ値で OutOfMemoryError になったり止まったりする問題（issue 972）を直す．テストを足す | src/hist.jl，test/hist.jl | 動かす | 一部（1/504） | 一部（1/504） | — | 0 |
-| 10 | 58933b24 | Support JET@0.11 in tests (#993) | JET の compat を `0.9.18, 0.10` から `0.9.18, 0.12` にする．`@irrational mad_constant` を `@static if !isdefined(@__MODULE__, :Mad_constant)` で囲む．src/pairwise.jl の確かめ 1 行を `keys(first(x)) == keys(first(y))` に変える．test/jet.jl の JET の呼び方を変える | Project.toml，src/pairwise.jl，src/scalarstats.jl，test/jet.jl | 動かす | 全実行（504/504） | 全実行（504/504） | メソッドでない定義が変わった（src/scalarstats.jl の `@irrational mad_constant …` の行） | 0 |
-| 11 | ad500fba | Fix: don't sample elements with weight 0 (#983) | 重みつきの `sample` で，浮動小数点の誤差で累積が足りないときに，重み 0 の要素を飛ばして戻る（6 行）．issue #982 のテストを足す | src/sampling.jl，test/sampling.jl | 動かす | 一部（31/505） | 一部（31/505） | — | 0 |
-| 12 | cfe56047 | Escape pipes when writing a CoefTable as markdown (#1007) | CoefTable を markdown で書くときに，セルと行・列の名前の縦棒をエスケープする `escape_markdown_pipes` を足す．テストの依存に Markdown を足す | Project.toml，src/statmodels.jl，test/statmodels.jl | 動かす | 一部（35/510） | 一部（35/510） | — | 0 |
-| 13 | 93abd51b | Bump version from 0.34.12 to 0.34.13 | バージョンを 0.34.12 から 0.34.13 に上げるだけ | Project.toml | 動かす | 選ばない（0/510） | 選ばない（0/510） | — | 0 |
-| 14 | fcde3fca | Use IEEE comparison in binindex (#1010) | `binindex` の比較を `isless` から `<` に変え，-0.0 と 0.0 を同じに扱う．`_normalize_zero` と，範囲に -0.0 があるとエラーにする確かめを消す．テストを足す | src/hist.jl，test/hist.jl | 動かす | 一部（69/510） | 一部（69/510） | — | 0 |
-| 15 | 326f6732 | CompatHelper: bump compat for JET in [extras] to 0.13, (keep existing compat) (#1014) | extras の JET の compat に 0.13 を足す（`0.9.18, 0.12, 0.13`） | Project.toml | 動かす | 選ばない（0/510） | 選ばない（0/510） | — | 0 |
-| 16 | 21080041 | Test on the minimum supported Julia version in CI (#1024) | CI で試す最小の Julia の指定を `'min-patch'` から `'min'` に変える | .github/workflows/ci.yml | 動かさない | 選ばない（0/510） | 実行しない | — | — |
-| 17 | dbf6053e | Replace CompatHelper with Dependabot (#1023) | CompatHelper の workflow を消し，dependabot.yml に Julia の依存の更新を足す．Project.toml に `[workspace]`（`projects = ["docs"]`）を足す | .github/dependabot.yml，.github/workflows/CompatHelper.yml，Project.toml | 動かす | 選ばない（0/510） | 選ばない（0/510） | — | 0 |
-| 18 | e5603c29 | Accept abstract matrices in CoefTable (#1020) | CoefTable のコンストラクタが `Matrix` だけでなく `AbstractMatrix` を受ける．列を `eachcol` で取り出す．テストを足す | src/statmodels.jl，test/statmodels.jl | 動かす | 一部（24/511） | 一部（24/511） | — | 0 |
-| 19 | 48662454 | Follow-up to #1020: store column views in CoefTable and reject offset arrays (#1026) | CoefTable が列をコピーせず `eachcol` の view のまま持つ．添字が 1 から始まらない配列を `Base.require_one_based_indexing` で拒む．テストを足す | src/statmodels.jl，test/statmodels.jl | 動かす | 一部（36/512） | 一部（36/512） | — | 0 |
-| 20 | 26e7554f | Use the intended fallback threshold in Algorithm D (#1022) | Algorithm D から Algorithm A に切り替えるしきい値を `n/13` から `13n` に直す．n == 0 なら先に返し，最後に `x` を返す．部分配列は view で渡す．テストを足す．バージョンを 0.34.14 に上げる | Project.toml，src/sampling.jl，test/sampling.jl | 動かす | 一部（36/517） | 一部（36/517） | — | 0 |
+フィルタはパスのフィルタです．○ はテストを実行，× は実行しない．RTS.jl の列は実行したテスト項目の数／全体の数です．
+
+| k | コミットメッセージ | 変更の概要 | フィルタ | RTS.jl | フィルタ + RTS.jl |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Bump julia-actions/cache from 2 to 3 (#996) | CI の julia-actions/cache を v3 に上げる | × | 0/478 | × |
+| 2 | Bump codecov/codecov-action from 5 to 6 (#997) | CI の codecov-action を v6 に上げる | × | 0/478 | × |
+| 3 | CompatHelper: bump compat for LogExpFunctions to 1, (keep existing compat) (#1000) | LogExpFunctions の compat を広げ，バージョンを上げる | ○ | 478/478 | 478/478 |
+| 4 | Bump julia-actions/setup-julia from 2 to 3 (#999) | CI の setup-julia を v3 に上げる | × | 0/478 | × |
+| 5 | Fix `var`/`std` along a dimension with `UnitWeights` (#1001) | 重みつき `var`・`std` の長さの比較を直す（1 行），テストを足す | ○ | 1/478 | 1/478 |
+| 6 | Add hsm_mode: Half-Sample Mode for continuous data (#984) | `mode` に Half-Sample Mode を足し，テストを足す | ○ | 504/504 | 504/504 |
+| 7 | Bump codecov/codecov-action from 6 to 7 (#1002) | CI の codecov-action を v7 に上げる | × | 0/504 | × |
+| 8 | Bump actions/checkout from 6 to 7 (#1003) | CI の actions/checkout を v7 に上げる | × | 0/504 | × |
+| 9 | Fix OOM/hang in histrange when bin width is below floating-point res (#1004) | `histrange` の OOM・停止を直し，テストを足す | ○ | 1/504 | 1/504 |
+| 10 | Support JET@0.11 in tests (#993) | JET の compat を変え，`@irrational mad_constant` を `@static if` で囲む | ○ | 504/504 | 504/504 |
+| 11 | Fix: don't sample elements with weight 0 (#983) | 重みつき `sample` で重み 0 の要素を選ばないようにし，テストを足す | ○ | 31/505 | 31/505 |
+| 12 | Escape pipes when writing a CoefTable as markdown (#1007) | CoefTable の markdown 出力で縦棒をエスケープし，テストを足す | ○ | 35/510 | 35/510 |
+| 13 | Bump version from 0.34.12 to 0.34.13 | バージョンを上げるだけ | ○ | 0/510 | 0/510 |
+| 14 | Use IEEE comparison in binindex (#1010) | `binindex` の比較を `<` に変え，テストを足す | ○ | 69/510 | 69/510 |
+| 15 | CompatHelper: bump compat for JET in [extras] to 0.13, (keep existing compat) (#1014) | extras の JET の compat に 0.13 を足す | ○ | 0/510 | 0/510 |
+| 16 | Test on the minimum supported Julia version in CI (#1024) | CI で試す最小の Julia を変える | × | 0/510 | × |
+| 17 | Replace CompatHelper with Dependabot (#1023) | CompatHelper を Dependabot に置き換え，`[workspace]` を足す | ○ | 0/510 | 0/510 |
+| 18 | Accept abstract matrices in CoefTable (#1020) | CoefTable が `AbstractMatrix` を受けるようにし，テストを足す | ○ | 24/511 | 24/511 |
+| 19 | Follow-up to #1020: store column views in CoefTable and reject offset arrays (#1026) | CoefTable が列を view で持ち，オフセット配列を拒むようにし，テストを足す | ○ | 36/512 | 36/512 |
+| 20 | Use the intended fallback threshold in Algorithm D (#1022) | Algorithm D のしきい値を直し，テストを足す | ○ | 36/517 | 36/517 |
 
 </details>
 
