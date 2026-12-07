@@ -1,5 +1,5 @@
 ---
-title: RegressionTestSelector.jl の実装と「お気持ち」
+title: RegressionTestSelector.jl の実装とお気持ち
 author: abap34
 date: 2026/12/07
 tag: [Julia, RegressionTestSelector.jl, RegressionTestSelector, RTS, テスト, コンパイラ]
