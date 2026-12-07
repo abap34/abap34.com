@@ -468,6 +468,7 @@ Paths filter を入れるだけで 3 割ほどの時間が削減できていま�
 
 <details> 
 <summary>StatsBase.jl のコミットごとのテスト実行結果</summary>
+
 | k | コミット | コミットメッセージ | 変更の概要 | 変更したファイル | パスのフィルタ | RegressionTestSelector.jl | パスのフィルタ + RegressionTestSelector.jl | 全実行の理由 | 見逃し |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 6468df77 | Bump julia-actions/cache from 2 to 3 (#996) | CI の julia-actions/cache を v2 から v3 に上げる | .github/workflows/ci.yml | 動かさない | 選ばない（0/478） | 実行しない | — | — |
@@ -490,6 +491,7 @@ Paths filter を入れるだけで 3 割ほどの時間が削減できていま�
 | 18 | e5603c29 | Accept abstract matrices in CoefTable (#1020) | CoefTable のコンストラクタが `Matrix` だけでなく `AbstractMatrix` を受ける．列を `eachcol` で取り出す．テストを足す | src/statmodels.jl，test/statmodels.jl | 動かす | 一部（24/511） | 一部（24/511） | — | 0 |
 | 19 | 48662454 | Follow-up to #1020: store column views in CoefTable and reject offset arrays (#1026) | CoefTable が列をコピーせず `eachcol` の view のまま持つ．添字が 1 から始まらない配列を `Base.require_one_based_indexing` で拒む．テストを足す | src/statmodels.jl，test/statmodels.jl | 動かす | 一部（36/512） | 一部（36/512） | — | 0 |
 | 20 | 26e7554f | Use the intended fallback threshold in Algorithm D (#1022) | Algorithm D から Algorithm A に切り替えるしきい値を `n/13` から `13n` に直す．n == 0 なら先に返し，最後に `x` を返す．部分配列は view で渡す．テストを足す．バージョンを 0.34.14 に上げる | Project.toml，src/sampling.jl，test/sampling.jl | 動かす | 一部（36/517） | 一部（36/517） | — | 0 |
+
 </details>
 
 ではさまざまなパッケージでの結果を示します．
