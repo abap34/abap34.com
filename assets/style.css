@@ -38,6 +38,7 @@
     --ink: #24313a;
     --muted: #586875;
     --border: #ddd6ca;
+    --code-rule: #e7e2d9;
     --rule: #71808b;
     --accent: #3f6380;
     --wash: #eee8dd;
@@ -59,6 +60,7 @@ body.dark-mode {
     --ink: #dce7ef;
     --muted: #a9bac7;
     --border: #273033;
+    --code-rule: #1e2528;
     --rule: #748896;
     --accent: #a9c5db;
     --wash: #151a1c;
@@ -215,12 +217,9 @@ code, pre, .inline-code { font-family: var(--font-mono); }
 .content .inline-code > code { padding: 0; border: 0; background: none; font-size: inherit; }
 pre { max-width: 100%; overflow: auto; margin: 1.5em 0; padding: 1em; background: var(--code-paper); font-size: 13px; line-height: 1.7; tab-size: 4; }
 pre code.hljs { padding: 0; background: transparent; line-height: inherit; }
-.cb { margin: 1.5em 0; min-width: 0; overflow: hidden; background: var(--code-paper); border: 1px solid var(--border); border-radius: 3px; }
-.cb-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); font: 11px/1.5 var(--font-mono); color: var(--muted); }
-.cb-copy { padding: 0.15rem 0.5rem; border-radius: 2px; }
-.cb-copy:hover { background: var(--wash); }
+.cb { margin: 1.5em 0; min-width: 0; overflow: hidden; background: var(--code-paper); border: 1px solid var(--code-rule); border-radius: 3px; }
 .cb-body { display: grid; grid-template-columns: auto minmax(0, 1fr); }
-.content .cb-gutter { margin: 0; padding: 0.85rem 0.5rem; list-style: none; counter-reset: ln; border-right: 1px solid var(--border); text-align: right; user-select: none; overflow: hidden; color: var(--muted); }
+.content .cb-gutter { margin: 0; padding: 0.85rem 0.5rem; list-style: none; counter-reset: ln; border-right: 1px solid var(--code-rule); text-align: right; user-select: none; overflow: hidden; color: var(--muted); }
 .content .cb-gutter li { counter-increment: ln; margin: 0; padding: 0; font: 13px/1.7 var(--font-mono); opacity: 0.6; }
 .cb-gutter li::before { content: counter(ln); }
 .cb-pre { min-width: 0; margin: 0; padding: 0.85rem; }

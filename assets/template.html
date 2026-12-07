@@ -255,8 +255,7 @@
         });
 
 
-        // コードブロックに行数とコピー機能を追加
-        /// コードブロックに行数とコピー機能を追加（pre/code は保持）
+        // コードブロックに行番号を追加（pre/code は保持）
         (() => {
             const isDark = () => document.body.classList.contains('dark-mode');
 
@@ -271,23 +270,6 @@
                 // ラッパ生成
                 const wrapper = document.createElement('div');
                 wrapper.className = 'cb' + (isDark() ? ' dark' : '');
-
-                const toolbar = document.createElement('div');
-                toolbar.className = 'cb-toolbar';
-
-                // 言語表示（language-xxx を拾う）
-                const langClass = [...code.classList].find(c => c.startsWith('language-')) || '';
-                const lang = (langClass.replace('language-', '') || code.getAttribute('data-lang') || 'code').toUpperCase();
-                const langSpan = document.createElement('span');
-                langSpan.className = 'cb-lang';
-                langSpan.textContent = lang;
-
-                const copyBtn = document.createElement('button');
-                copyBtn.type = 'button';
-                copyBtn.className = 'cb-copy';
-                copyBtn.textContent = 'Copy';
-
-                toolbar.append(langSpan, copyBtn);
 
                 // 本体（行番号 + 既存 pre/code）
                 const body = document.createElement('div');
@@ -308,23 +290,9 @@
                 // 置換時に元の pre を差し替える
                 pre.replaceWith(wrapper);
                 // wrapper 配下を構築
-                wrapper.appendChild(toolbar);
                 wrapper.appendChild(body);
                 body.appendChild(gutter);
                 body.appendChild(container.firstChild); // 元の pre
-
-                // コピー
-                copyBtn.addEventListener('click', async () => {
-                    try {
-                        await navigator.clipboard.writeText(text);
-                        const prev = copyBtn.textContent;
-                        copyBtn.textContent = 'Copied';
-                        setTimeout(() => (copyBtn.textContent = prev), 1200);
-                    } catch {
-                        copyBtn.textContent = 'Failed';
-                        setTimeout(() => (copyBtn.textContent = 'Copy'), 1200);
-                    }
-                });
 
                 // スクロール同期
                 const preEl = wrapper.querySelector('pre.cb-pre');

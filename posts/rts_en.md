@@ -35,7 +35,8 @@ The talk was a mere 10 minutes, so there were things I couldn't fully explain. H
 I don't think this package is ready to be thrown straight into production yet, but I do think it could eventually be adopted in lots of Julia development setups, so this post is also a bit of a PR campaign.
 
 
-I also suspect there are places where a tip from someone who knows the Julia compiler's APIs inside out could improve things a lot. If you know of something handy, or want to discuss anything, please tell me!
+I also think advice from people who know the Julia compiler's APIs well could improve it a lot.
+If you know of something handy, or have anything to discuss, please do tell me!
 
 I'm being chased around by all sorts of deadlines, so this will be a bit of a sprint. Bear with me.
 (If you have any questions, please leave a comment!)
@@ -43,13 +44,12 @@ I'm being chased around by all sorts of deadlines, so this will be a bit of a sp
 
 ## What is a Regression Test Selector?
 
-In a nutshell: "a tool that skips test runs you don't need."
+In a nutshell, it's "a tool that skips test runs you don't need".
 
 Consider a package that computes the areas of shapes, like the following.
 
 
 ```julia
-# Shapes.jl
 circle_area(r) = 3.14 * r^2
 rect_area(w, h) = w * h
 ```
@@ -57,7 +57,6 @@ rect_area(w, h) = w * h
 Suppose it is tested as follows.
 
 ```julia
-# test/runtests.jl
 @testset "circle" begin
     @test circle_area(1) == 3.14
     @test circle_area(2) < rect_area(4, 4)
@@ -82,7 +81,13 @@ No matter how you look at it, the `"rect"` test set (not even a single subexpres
 So its test result does not change either, and there is no need to run it.
 
 
-Software that "takes a change and skips the tests it cannot affect", and thereby shortens test time in this way, is called a Regression Test Selector (RTS).
+Software that, in this way,
+
+1. takes a change,
+2. skips the tests it does not affect, and
+3. thereby shortens test time
+
+is called a **Regression Test Selector (RTS)**.
 
 ![](https://github.com/abap34/RegressionTestSelector.jl/raw/main/assets/selection.gif)
 
@@ -90,25 +95,32 @@ Most tests have accumulated over time and can be expected to have passed last ti
 
 Moreover, in well-built software, changes should be local; that is, a change to one part should rarely affect the whole software.
 
-Put these together, and an RTS looks like it could cut CI time quite a bit! (There's an actual evaluation at the end.)
+Based on these observations, we can expect an RTS to cut CI time quite a bit! (There's an actual evaluation at the end.)
 
 
-As LLM-driven development takes off, codebases are simply getting bigger, and regression tests matter for reining in the surprising things LLMs do to your code.
-On top of that, more tests are being added. And on top of *that*, LLMs have made writing code faster, so to speed up the development loop, shortening CI is a big deal. RTS is the only way!
+Moreover, as LLM-driven development takes off,
+codebases are simply getting bigger, and regression tests are becoming important for reining in the surprising things LLMs do to your code.
+More tests are being added, too. And on top of *that*, LLMs have made writing code faster, so to speed up the development loop,
+shortening CI is a big deal. RTS is the only way!
 
-![From the slides of the talk](rts/image.png)
+![](rts/image.png)
 
 ## Implementing an RTS
 
 So, how can we do RTS in Julia?
 
 
-The basic approach of RTS is to capture dependencies.
+The basic approach of RTS is **dependency analysis**.
 
 
-There are various ways to define a dependency, but here let us say that
-"code fragment B does not depend on code fragment A when no anticipated change to A changes the evaluation of any subexpression that appears in B"
-(that is, B depends on A if such a change can happen).
+There are various ways to define a dependency, but here let's go with
+
+
+**"code fragment B does not depend on code fragment A when no anticipated change to A changes the evaluation of any subexpression that appears in B"**
+(that is, B depends on A if such a change can happen)
+
+
+as our definition.
 
 For example, consider the code fragment A
 
@@ -141,13 +153,18 @@ does, of course.
 
 ![](rts/image-1.png)
 
-Now, when an anticipated change to A arrives, for a code fragment B that contains tests,
+Then, when an anticipated change arrives,
 
-**no dependency** $\implies$ **the test result does not change** $\implies$ **it may be skipped** holds.
+**no dependency** $\implies$ **the test result does not change** $\implies$ **it may be skipped: this holds.**
 
-However,
 
-**there is a dependency** $\implies$ **the test result changes** $\implies$ **it must not be skipped** does not necessarily hold.
+So it looks like **we just need to keep proving that there is no dependency**!
+
+
+
+However, the converse,
+
+**there is a dependency** $\implies$ **the test result changes** $\implies$ **it must not be skipped: this does not necessarily hold.**
 
 For example, the second test in the test set shown above:
 
@@ -165,7 +182,7 @@ end
 + circle_area(r) = 3.14159 * r^2
 ```
 
-So this policy errs on the "**safe side**": it steers clear of the scariest mistake of all, "**skipping a test that must not be skipped**".
+So this policy errs on the safe side, that is, the side of "**steering clear of the scariest mistake of all, skipping a test that must not be skipped**".
 
 
 (Incidentally, one can prove that it is impossible to build a proper RTS that never runs unnecessary tests and never wrongly skips one.)
@@ -175,13 +192,13 @@ So this policy errs on the "**safe side**": it steers clear of the scariest mist
 
 Alright, let's actually build RegressionTestSelector.jl.
 
-The current goal is to "**plug it into the CI of reasonably large packages and shorten the test time of PRs**".
+Our current goal is to "**plug it into the CI of reasonably large packages and shorten the test time of PRs**".
 
 ![](rts/image-9.png)
 
-Changes on the main branch run the tests normally and save various records for the analysis (described later) in the Actions cache.
+Changes on the main branch run the tests normally and save various records for the analysis (described later) in the Actions cache,
 
-Then, when tests are triggered on a PR branch, the tool reads these records and skips the unnecessary tests. That is the basic flow.
+and when tests are triggered on a PR, the tool reads the records and skips the unnecessary tests. That is the basic flow.
 
 
 ### Dependencies between tests
@@ -207,8 +224,6 @@ write_bye!(io)
 ```
 
 
-Let us think about skipping parts of this test.
-
 Suppose that, by some means, we could show that the test `@test String(take!(io)) == "hello"` always succeeds.
 
 
@@ -222,10 +237,13 @@ If we skip it, `"hello"` stays in `io`, and `@test String(take!(io)) == "bye"` f
 **In other words, unlike a package's implementation, test code is full of all sorts of side effects. Noooooo!!!**
 
 
-Furthermore, I think it is difficult, at least for now, to analyze these side effects (which is a subproblem of dependency analysis) with a precision that is useful in practice.
+Furthermore, I think **it is difficult, at least for now, to analyze these side effects (which is a subproblem of dependency analysis) with a precision that is useful in practice**.
 
 
-The Julia compiler currently has an effect analysis, but many Julia functions end up in calls such as `ccall`, which makes it hard to give any guarantee. For example, the code below is [a modified version of a test of DataStructures.jl](https://github.com/JuliaCollections/DataStructures.jl/blob/392160d2f8e145b93d436db566fed27463d2b696/test/test_sorting.jl#L34-L36).
+The Julia compiler currently has an effect analysis, but many Julia functions end up in calls such as `ccall`, which makes it hard to give any guarantee.
+
+
+For example, the code below is [a modified version of a test of DataStructures.jl](https://github.com/JuliaCollections/DataStructures.jl/blob/392160d2f8e145b93d436db566fed27463d2b696/test/test_sorting.jl#L34-L36).
 
 ```julia
 @testset "Bug DataStructures.jl/#394" begin
@@ -234,7 +252,7 @@ end
 ```
 
 
-It looks harmless, but without some special trick, it's currently hard to show that this test has no effect on the others.
+It looks harmless, but without some special trick, it's currently **hard to show that this test has no effect on the others**.
 
 This is because converting an integer to a decimal string uses [a highly optimized implementation](https://github.com/JuliaLang/julia/blob/a2721786cabae3ece9c714ef4a8a70da2e7c8c2e/base/intfuncs.jl#L984-L1019), so at least the compiler cannot show that it is safe.
 
@@ -248,14 +266,14 @@ julia> Base.infer_effects(string, (Int,))
 I did try pretty hard to make this work with some cleverness, but all it achieved was making my deadlines even scarier and sending a mountain of tokens up in flames. Not a single line made it into the main branch.
 
 
-So what now? The conclusion, and the policy: "**Get rid of the dependencies yourself, at your own risk. (But we'll help.)**"
+So what now? In conclusion, our policy is: "**Get rid of the dependencies yourself, at your own risk. (But we'll help.)**"
 
 
 ![](rts/image-5.png)
 
 ### User interface
 
-Just saying "be careful, good luck!" and walking away would be rude, so RegressionTestSelector.jl provides a bunch of features to help.
+That said, just saying "be careful, good luck!" and walking away would be rude, so RegressionTestSelector.jl provides a bunch of features to help.
 
 #### 1. An interface for writing the dependencies of tests explicitly
 
@@ -288,6 +306,8 @@ Users come to think about dependencies explicitly, and since each test item runs
 
 We provide an option, `RTS_SHUFFLE`, that runs the `@testitem`s in a random order.
 
+With `RTS_SHUFFLE=on julia --project -e 'using Pkg; Pkg.test()'`, they run in a shuffled order.
+
 If the results change across repeated runs under it, there is a dependency.
 
 ![](rts/image-10.png)
@@ -296,8 +316,6 @@ If the results change across repeated runs under it, there is a dependency.
 
 We provide a very simple and lightweight checker for dependencies between tests, which is neither complete nor sound.
 
-
-With these measures, we aim to reduce dependencies the user did not intend and make the tool practical.
 
 ### Implementation
 
@@ -311,11 +329,11 @@ First of all, the most basic goal is to **never skip a test by mistake**.
 Of course, bugs never go extinct, but I still see this as software that has to be especially careful about soundness.
 
 
-Combining that premise with the fact that the nature of the language makes it hard to show strong properties, the basic mental model of this tool is:
+Combining this premise with the fact that the nature of the language makes it hard to show strong properties, the basic mental model of this tool goes something like this:
 
-- **Handle changes to the implementation of methods well**
-- **Handle other changes case by case, starting from the common ones**
-- **Let users add assumptions for cases that are hard to show but fine in most cases**
+- **We're gonna handle changes to the implementation of methods well!**
+- **We're gonna handle other changes case by case, starting from the common ones**
+- **Let's let users add assumptions for cases that are hard to show but fine in most cases**
 
 
 In other words, rather than building a mechanism that handles general changes well, I want to cover method changes, which I consider the most frequent, well, and then add rules little by little.
@@ -336,7 +354,7 @@ We serialize this result, save it in the Actions cache, and read it when a PR ru
 
 #### 2. Handling individual kinds of changes
 
-For example, there is a `Handler` called `Definition`.
+For example, there is a `Handler` called `Definitions`.
 
 
 It handles changes to global constants and types.
@@ -377,16 +395,11 @@ But in most cases running the precompile workload is hardly going to affect the 
 
 So RegressionTestSelector.jl provides a feature called "**Assumption**", which lets users add some assumptions.
 
-For example, turning on the assumption `workloads` simply ignores the contents of the `@compile_workload` macro.
+For example, giving the Assumption `workloads` simply ignores the contents of the `@compile_workload` macro.
 
 
 This makes skipping practical even for packages with precompile workloads.
 Of course, if an assumption is wrong, skipping is no longer safe.
-
-
-#### The whole pipeline
-
-![](rts/image-8.png)
 
 
 ## Evaluation
@@ -400,7 +413,7 @@ Here I evaluated it using past commits of some real packages.
 
 We assumed that each commit of each repository was a PR to main, and measured the cumulative CI time those PRs would take.
 
-We compare the following five methods:
+We compare the following five methods.
 
 1. **Full suite**: run all the tests without any changes
 2. **Paths filter**: skip if nothing changed in files that affect the results, such as `src/` and `test/` (baseline)
@@ -426,16 +439,14 @@ Also, since the tests did not change much in any commit, both slopes are constan
 
 
 Next, looking at the Paths filter, it stays flat for several commits.
-These are commits with no change in `src/`, so the test time did not increase.
+These are commits with no change in `src/`, `test/` and the like, so the test time did not increase.
 
 Just adding the Paths filter cuts about 30% of the time.
 
 
 And now, the star of the show, RegressionTestSelector.jl:
 
-**the slope is smaller for many commits**,
-
-and **the cumulative time is cut substantially**.
+**the slope is smaller for many commits**, and **the cumulative time is cut substantially**.
 
 In numbers:
 
@@ -456,7 +467,7 @@ There are still things to tighten up (both places where more could be skipped an
 <details>
 <summary>Test runs for each commit of StatsBase.jl</summary>
 
-| k | Commit | Commit message | Summary of the change | Changed files | Paths filter | RegressionTestSelector.jl | Paths filter + RegressionTestSelector.jl | Why everything ran | Missed |
+| k | Commit | Commit message | Summary of the change | Changed files | Paths filter | RTS.jl | Paths filter + RTS.jl | Why everything ran | Missed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 6468df77 | Bump julia-actions/cache from 2 to 3 (#996) | Bumps julia-actions/cache in CI from v2 to v3 | .github/workflows/ci.yml | does not run | none (0/478) | does not run | — | — |
 | 2 | 3e5382fa | Bump codecov/codecov-action from 5 to 6 (#997) | Bumps codecov/codecov-action in CI from v5 to v6 | .github/workflows/ci.yml | does not run | none (0/478) | does not run | — | — |
@@ -481,17 +492,16 @@ There are still things to tighten up (both places where more could be skipped an
 
 </details>
 
-Now here are the results on various packages.
+Next, here are the results on various packages.
 
 ![](rts/image-13.png)
 
 So I think the original goal, **reducing the test time of large packages, is largely achieved**.
 
 
-On the other hand, for small packages the overhead makes it hard to win, and it can even lose, but that's not what we're going for.
+On the other hand, for small packages the overhead can even make it slower, but that's not what we're going for.
 
 ## The "Can't you just use X?" corner
-
 
 ### Coverage
 
@@ -509,9 +519,11 @@ But `f` is never executed, so it does not show up in coverage.
 Moreover, tests with the `@inferred` macro are very common.
 
 
+To deal with these, we did not adopt coverage.
+
 ### JuliaInterpreter.jl
 
-To observe everything with it, we would have to interpret recursively, which is very slow.
+To observe everything with JuliaInterpreter.jl, we would have to interpret recursively, which is very slow.
 
 We need to keep the analysis time much smaller than the time we can skip, which makes JuliaInterpreter.jl hard to use.
 
@@ -528,8 +540,6 @@ but personally I'd rather not go down this road if there's a cleaner way.
 ## What's next
 
 I think some rework will be needed.
-(The vibe is roughly: I'd love for people I know to try it first, because I'd hate for a random stranger to use it carelessly and yell "what on earth is this!")
-
 
 Since Julia is a language with dynamic properties, I think the strategy has to be doing dynamic analysis properly.
 On the other hand, Julia does not yet really have the infrastructure for that.
@@ -545,7 +555,6 @@ Anyway, I'll keep at it, so please cheer me on!
 
 
 {@ogp https://github.com/abap34/RegressionTestSelector.jl}
-
 
 ## Today's song
 
