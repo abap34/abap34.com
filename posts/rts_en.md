@@ -13,11 +13,9 @@ site_name: abap34's blog
 twitter_site: abap34
 ---
 
-> **This is a machine translation of the Japanese original.** If you have a translator you prefer, please use it on the original instead: [RegressionTestSelector.jl の実装と「お気持ち」](https://abap34.com/posts/rts.html)
+> **This is a machine translation of the Japanese original.** If you have a translator you prefer, please use it on the original instead: [RegressionTestSelector.jl の実装とお気持ち](https://abap34.com/posts/rts.html)
 
 ## RegressionTestSelector.jl
-
-Konnichiwap34.
 
 I gave a talk at JuliaCon Local Tokyo about a new package called RegressionTestSelector.jl.
 
@@ -234,7 +232,7 @@ If we skip it, `"hello"` stays in `io`, and `@test String(take!(io)) == "bye"` f
 
 ![](rts/image-4.png)
 
-**In other words, unlike a package's implementation, test code is full of all sorts of side effects. Noooooo!!!**
+**In other words, unlike a package's implementation, test code is full of all sorts of side effects.**
 
 
 Furthermore, I think **it is difficult, at least for now, to analyze these side effects (which is a subproblem of dependency analysis) with a precision that is useful in practice**.
