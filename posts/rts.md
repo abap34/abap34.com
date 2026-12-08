@@ -428,11 +428,14 @@ RegressionTestSelector.jl がスキップできることを示すことは難し
 ### シナリオ
 
 それぞれのレポジトリの各コミットを main への PR であったと想定し，
-その場合の PR にかかる CI の累計時間を測定しました．
+その場合の PR にかかるテスト時間の累計時間を測定しました．
+
+(この際，JET を使っているところなどのバージョンの問題で通らないテストを除いています．またマシン性能も GitHub Actions のランナーの性能よりははるかにいいものを使っているので，
+このあと出てくるテスト時間は Actions のランナーよりは短くなっています．)
 
 つぎの 5 つの方法を比較しています．
 
-1. **Full suite**: なんの手も加えず全てのテストを実行する
+1. **Full suite**: 全てのテストを実行する
 2. **Paths filter**: `src/` や `test/` などの結果に影響があるファイルに変更がなければスキップする． (ベースライン)
 3. **Full suite (converted)**: `@testsnippet` と `@testitem` を用いた RegressionTestSelector.jl のスタイルに Opus 5.5 により変換したコードで全てのテストを実行する
 4. **RegressionTestSelector.jl**: 変換したコードで RegressionTestSelector.jl により不要なテストをスキップする

@@ -413,6 +413,8 @@ Here I evaluated it using past commits of some real packages.
 
 We assumed that each commit of each repository was a PR to main, and measured the cumulative CI time those PRs would take.
 
+(At this time, we excluded tests that would not pass due to version issues, such as those using JET. Also, the machine performance is much better than that of GitHub Actions runners, so the test times that appear later are shorter than those of Actions runners.)
+
 We compare the following five methods.
 
 1. **Full suite**: run all the tests without any changes
