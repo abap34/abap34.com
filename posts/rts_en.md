@@ -325,9 +325,7 @@ Now let's talk about the actual implementation!
 
 
 First of all, the most basic goal is to **never skip a test by mistake**.
-
-Of course, bugs never go extinct, but I still see this as software that has to be especially careful about soundness.
-
+This is a software that has to be especially careful about soundness.
 
 Combining this premise with the fact that the nature of the language makes it hard to show strong properties, the basic mental model of this tool goes something like this:
 
