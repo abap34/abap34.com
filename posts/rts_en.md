@@ -549,6 +549,7 @@ On the other hand, Julia does not yet really have the infrastructure for that.
 For example, the JVM has this in place, which makes implementation easier.
 Go seems to have a similar mechanism. I think making good use of things like these would allow a safer and cleaner implementation.
 
+I also plan to improve its reliability by including a solid large-scale benchmark.
 
 **Discussion is very welcome, whether about fundamental design decisions or small details!**
 
