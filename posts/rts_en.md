@@ -17,22 +17,21 @@ twitter_site: abap34
 
 ## RegressionTestSelector.jl
 
-Hellowap34! abap34 here.
+Konnichiwap34.
 
-
-The other day I gave a talk at JuliaCon Local Tokyo about a new package called RegressionTestSelector.jl.
+I gave a talk at JuliaCon Local Tokyo about a new package called RegressionTestSelector.jl.
 
 {@ogp https://github.com/abap34/RegressionTestSelector.jl}
 
-The slides are available here. (They're in English 🙇)
+The slides are available here. 
 
 {@ogp https://speakerdeck.com/abap34/slide-2d8e3020-4da5-4048-8cef-1c437599ecc9}
 
 
-The talk was a mere 10 minutes, so there were things I couldn't fully explain. Here's the slightly longer director's cut.
+The talk was a mere 10 minutes, so there were things I couldn't fully explain. Here's the slightly longer version.
 
 
-I don't think this package is ready to be thrown straight into production yet, but I do think it could eventually be adopted in lots of Julia development setups, so this post is also a bit of a PR campaign.
+I don't think this package is ready to be thrown straight into production yet, but I do think it could be helpful in lots of Julia development setups, so this post is also a bit of a PR campaign.
 
 
 I also think advice from people who know the Julia compiler's APIs well could improve it a lot.
@@ -44,7 +43,7 @@ I'm being chased around by all sorts of deadlines, so this will be a bit of a sp
 
 ## What is a Regression Test Selector?
 
-In a nutshell, it's "a tool that skips test runs you don't need".
+In a nutshell, it's **"a tool that skips test runs you don't need"**.
 
 Consider a package that computes the areas of shapes, like the following.
 
@@ -81,7 +80,7 @@ No matter how you look at it, the `"rect"` test set (not even a single subexpres
 So its test result does not change either, and there is no need to run it.
 
 
-Software that, in this way,
+Like this, a tool that
 
 1. takes a change,
 2. skips the tests it does not affect, and
@@ -94,6 +93,7 @@ is called a **Regression Test Selector (RTS)**.
 Most tests have accumulated over time and can be expected to have passed last time. So if we can prove that a test's result does not change, we can skip it.
 
 Moreover, in well-built software, changes should be local; that is, a change to one part should rarely affect the whole software.
+
 
 Based on these observations, we can expect an RTS to cut CI time quite a bit! (There's an actual evaluation at the end.)
 
