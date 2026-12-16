@@ -67,8 +67,8 @@ LinkedIn: [Yuchi Yamaguchi](https://www.linkedin.com/in/yuchi-yamaguchi-981a8333
 - <details>
   <summary>教育関連</summary>
 
-  - [関数型プログラミング基礎](https://syllabus.s.isct.ac.jp/courses/-/-/-/202502452) (2025年)
-  - [関数型プログラミング基礎](https://syllabus.s.isct.ac.jp/courses/-/-/-/202602452) (2026年)
+  - [関数型プログラミング基礎](https://syllabus.s.isct.ac.jp/courses/-/-/-/202502452) TA (2025年)
+  - [関数型プログラミング基礎](https://syllabus.s.isct.ac.jp/courses/-/-/-/202602452) TA (2026年)
 
   </details>
 - <details>
