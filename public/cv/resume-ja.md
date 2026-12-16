@@ -100,12 +100,7 @@ LinkedIn: [Yuchi Yamaguchi](https://www.linkedin.com/in/yuchi-yamaguchi-981a8333
 
 大学入学以降はコンパイラやプログラミング言語そのものに対する興味が増し，関連する分野の研究と開発を行っています．
 
-現在主に興味があるトピックは以下の通りです．
-
-- プログラム解析関連，とくに抽象解釈などによる静的解析の理論
-- 最適化コンパイラ
-- コンパイラインフラ (LLVM, MLIR など)
-- ML System
+現在は主に **プログラム解析・検証**，とくにプログラム解析のアルゴリム的側面 (複雑さ，スケーラビリティなど) を中心に研究しています．
 
 ### スキル
 
@@ -113,7 +108,9 @@ LinkedIn: [Yuchi Yamaguchi](https://www.linkedin.com/in/yuchi-yamaguchi-981a8333
 
 #### プログラミング言語に関連するもの
 
-プログラミング言語，形式手法，システムソフトウェアに関する知識と開発経験があります．関連するソフトウェア・研究として
+プログラミング言語やシステムソフトウェアに関する知識と開発経験があります．
+
+関連するソフトウェア・研究として
 
 - 依存順の実行モデル，各種エディタ支援，インクリメンタル・並列ビルドなどを備えたスライド記述言語 [[abap34/ss]](https://github.com/abap34/ss)  [[SPLASH/ISSTA 2026 SRC (Second Place Winner)]](https://conf.researchr.org/details/splash-issta-2026/splash-issta-2026-student-research-competition/5/ss-A-Slide-Description-Language-with-Dependence-Scheduled-Execution)
 - 抽象解釈による型解析を備えたインタプリタ: [[abap34/mu]](https://github.com/abap34/mu)
@@ -166,7 +163,7 @@ Web フロントエンド・バックエンド開発・運用の経験があり�
 - 日本語: ネイティブ
 - 英語: 日常会話レベル (TOEIC L&R 860)
 
-### リーダシップをとった経験
+### コミュニティ活動・リーダーシップ
 
 所属するサークルにおいて，データ分析コンペティションに取り組むコミュニティを立ち上げ
 
@@ -194,6 +191,10 @@ Web フロントエンド・バックエンド開発・運用の経験があり�
 - 初年度の開催記録 [[post]](https://trap.jp/post/1918/)
 - 開催経験から得られた知見をまとめたブログ [[post]](https://www.abap34.com/posts/community_competetion_tips.html)
 
+また， Julia 言語のコミュニティを中心としてコミュニティ運営に関わっています．
+
+- JuliaTokyo #12 [[conpass]](https://juliatokyo.connpass.com/event/326703/)
+- JuliaLang Japan [[site]](https://julialangja.github.io/julialangja2025/)
 
 ### 取り組みたい仕事・働き方など
 
